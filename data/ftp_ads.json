@@ -1,0 +1,5 @@
+{
+  "_readme": "Matches with in-stadium Free-to-Play advertising (e.g. Super 6 perimeter boards). Two ways to list them: 'clubs' = every home match at that club's ground counts (use ESPN team names, e.g. \"Leeds United\"); 'matches' = individual fixtures as {\"date\": \"YYYY-MM-DD\", \"home\": \"...\", \"away\": \"...\", \"note\": \"...\"}. 'from' / 'to' (optional, YYYY-MM-DD) limit a club entry to a contract period. Flagged matches get a star on Event Demand and Weekly Analysis.",
+  "clubs": [],
+  "matches": []
+}

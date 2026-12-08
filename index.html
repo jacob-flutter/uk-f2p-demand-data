@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UKI Free-to-Play Search Demand</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data/trends.js"></script>
+<script src="data/fixtures.js"></script>
+<script id="live-boot">
+/* If this browser has already fetched newer data with "Get latest data", use it instead of the data built into the file.
+   The storage key is specific to this dashboard so it never picks up the betting dashboard's data. */
+(function(){ try{ var c=null; try{ c=localStorage.getItem('ukf2p-live-v1'); }catch(e){} if(!c){ try{ c=sessionStorage.getItem('ukf2p-live-v1'); }catch(e){} } if(!c) return; var L=JSON.parse(c); var cur=(window.TRENDS||{}).pulled||'';
+  if(L && L.trends && L.trends.pulled && L.trends.pulled>cur){ window.TRENDS=L.trends; window.FIXTURES=L.fixtures||window.FIXTURES; window.LIVE=true; } }catch(e){} })();
+</script>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f3f5f8; --surface:#ffffff; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e9e8e3; --axis:#c3c2b7; --ring:rgba(11,11,11,0.09);
+  --nav1:#0b1f3a; --nav2:#123f73; --navink:#dfe7f2; --navmuted:#8ea3bf;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --comp:#c3c2b7; --up:#006300; --upbg:#e4f3e4; --down:#b42323; --downbg:#fbe5e5; --flat:#52514e; --flatbg:#efeeea;
+  --band:rgba(42,120,214,0.08); --band2:rgba(235,104,52,0.09); --warnbg:#fff4d6; --warnline:#f1c75b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:13.5px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:flex-start;min-height:100vh}
+aside{width:228px;flex:none;background:linear-gradient(180deg,var(--nav1),var(--nav2));color:var(--navink);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:18px 18px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand b{display:block;font-size:14.5px;color:#fff}
+.brand span{font-size:11.5px;color:var(--navmuted)}
+.navsec{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--navmuted);padding:16px 18px 6px}
+aside a{display:flex;gap:10px;align-items:baseline;color:var(--navink);text-decoration:none;padding:7px 18px;font-size:13px;border-left:3px solid transparent}
+aside a i{font-style:normal;font-size:10.5px;color:var(--navmuted);width:16px}
+aside a:hover{background:rgba(255,255,255,.06)}
+aside a.on{background:rgba(255,255,255,.10);border-left-color:#7fb2f0;color:#fff;font-weight:600}
+.navfoot{margin-top:auto;padding:14px 18px;font-size:11px;color:var(--navmuted);border-top:1px solid rgba(255,255,255,.08)}
+.navfoot a{display:inline;padding:0;border:0;color:#b8cbe4;font-size:11px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:var(--surface);border-bottom:1px solid var(--ring);padding:12px 26px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:4}
+.topbar h1{font-size:14px;margin:0;font-weight:650}
+.topbar .st{margin-left:auto;font-size:12px;color:var(--ink2)}
+.page{display:none;padding:22px 26px 60px;max-width:1360px}
+.page.on{display:block}
+.eyebrow{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+h2{font-size:20px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:13.5px;margin:0 0 2px;font-weight:620}
+.lede{color:var(--ink2);margin:0 0 16px;max-width:860px}
+.note{font-size:12px;color:var(--ink2);margin:0 0 10px}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:14px 16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+tr.catrow td{background:var(--surface-2,rgba(127,127,127,.06))}
+.pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.pager span{margin-right:auto}
+.pager button{font:inherit;font-size:12px;min-width:30px;border:1px solid var(--axis);background:var(--surface);color:var(--ink2);border-radius:6px;padding:3px 9px;cursor:pointer}
+.pager button[aria-pressed="true"]{background:var(--nav1);border-color:var(--nav1);color:#fff;font-weight:600}
+.pager button:disabled{opacity:.4;cursor:default}
+.pngoverlay{position:fixed;inset:0;background:rgba(11,11,11,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.pngoverlay div{background:var(--surface);border-radius:10px;padding:14px;max-width:min(1100px,96vw);max-height:92vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.pngoverlay img{max-width:100%;display:block;margin-top:8px;border:1px solid var(--ring)}
+.tile .lab{font-size:12px;color:var(--ink2);font-weight:600}
+.tile .big{font-size:30px;font-weight:680;letter-spacing:-.02em;margin:4px 0 2px}
+.tile .sub{font-size:12px;color:var(--ink2)}
+.tile .rows{margin-top:6px;font-size:12.5px}
+.tile .rows div{display:flex;justify-content:space-between;padding:2px 0}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.up{background:var(--upbg)} .chip.down{background:var(--downbg)} .chip.flat{background:var(--flatbg)}
+.sig{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--axis);color:var(--ink2);white-space:nowrap}
+.sig.above{border-color:#9bd39b;color:var(--up);background:var(--upbg)}
+.sig.below{border-color:#efb1b1;color:var(--down);background:var(--downbg)}
+.pill{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;border:1px solid var(--axis);color:var(--ink2);margin-left:4px;vertical-align:1px}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);border-radius:8px;padding:7px 12px;font-size:12px;color:#5c4400;margin:0 0 14px}
+ul.bul{margin:0;padding-left:18px} ul.bul li{margin:5px 0}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 14px}
+.ctl label{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:7px;padding:5px 8px;max-width:340px}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:7px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;border:0;background:var(--surface);color:var(--ink2);padding:5px 10px;cursor:pointer;border-right:1px solid var(--axis)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:#e6eefb;color:#174a8b;font-weight:600}
+button.btn{font:inherit;font-size:12.5px;border:1px solid var(--axis);background:var(--surface);border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+button.btn.dark{background:#0b1f3a;color:#fff;border-color:#0b1f3a}
+.chartbox{position:relative;height:300px}
+.chartbox.tall{height:360px} .chartbox.short{height:230px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:middle}
+th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.ours td:first-child{font-weight:650}
+tr.grp td{background:#f7f8fa;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:6px}
+.evlist{list-style:none;margin:0;padding:0}
+.evlist li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--grid);font-size:12.5px}
+.evlist .d{min-width:112px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.evlist .n{flex:1}
+.evlist.m li{padding:4px 0}
+.evlist.m .d{min-width:74px}
+.evlist.m .muted{font-size:11px;white-space:nowrap}
+.evlist li > b:last-child{min-width:40px;text-align:right;flex-shrink:0}
+.evlist .n{min-width:0}
+.empty{padding:28px;text-align:center;color:var(--down)}
+pre.flash{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f7f8fa;border:1px solid var(--grid);border-radius:8px;padding:12px;margin:0}
+.secgap{margin-top:14px}
+.vtabs{display:inline-flex;background:#e9edf3;border-radius:9px;padding:3px;gap:2px}
+.vtabs button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--ink2);padding:6px 16px;border-radius:7px;cursor:pointer}
+.vtabs button[aria-pressed="true"]{background:#0b1f3a;color:#fff}
+input[type=date],input[type=url],input[type=text]{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:7px;padding:5px 8px}
+.pngbar{display:flex;justify-content:flex-end;margin:-4px 0 4px}
+.pngbar button{font:inherit;font-size:11.5px;border:1px solid var(--axis);background:var(--surface);color:var(--ink2);border-radius:6px;padding:2px 9px;cursor:pointer}
+.pngbar button:hover{color:var(--ink);border-color:var(--ink2)}
+.drop{display:block;border:2px dashed var(--axis);border-radius:10px;padding:18px;text-align:center;color:var(--ink2);background:#fafbfc;cursor:pointer}
+.drop.over{border-color:#2a78d6;background:#eef4fd}
+.ds{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grid);font-size:12.5px}
+.ds .src{font-size:11px;color:var(--muted)}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2e{grid-template-columns:1fr}}
+
+i.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--axis);color:var(--muted);font:italic 600 10px/1 Georgia,serif;margin-left:6px;cursor:help;position:relative;vertical-align:1px;text-transform:none;letter-spacing:0}
+i.info:hover,i.info:focus{color:#fff;background:#174a8b;border-color:#174a8b;outline:none}
+i.info:hover::after,i.info:focus::after{content:attr(data-tip);position:absolute;left:-10px;top:21px;width:300px;max-width:70vw;background:#0b1f3a;color:#fff;font:400 12px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 11px;border-radius:8px;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:normal}
+.tiles .card:nth-child(4) i.info:hover::after,.tiles .card:nth-child(4) i.info:focus::after,.g2 > .card:last-child i.info:hover::after,.g2e > .card:last-child i.info:hover::after{left:auto;right:-10px}
+.pill.warnp{border-color:var(--warnline);background:var(--warnbg)}
+.pngbar{gap:6px}
+/* ---- Free-to-Play additions ---- */
+.topbar .vt{display:flex;align-items:center;gap:8px}
+.topbar .vt label{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.vchip{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:#e6eefb;color:#174a8b;vertical-align:3px;margin-left:8px;letter-spacing:0;text-transform:none}
+.jp{display:inline-block;width:12px;height:0;border-top:2px dashed #b8860b;vertical-align:3px;margin-right:6px}
+.adstar{color:#b8860b;font-weight:700;margin-left:4px}
+.pill.ad{border-color:#e7c66a;background:#fff6dc;color:#6b4e00}
+.pill.ours{border-color:#9cc0ee;background:#e6eefb;color:#174a8b}
+label.chk,.ctl label.chk{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2);cursor:pointer;text-transform:none;letter-spacing:0;margin:0;padding:5px 0}
+td.wrap{white-space:normal;min-width:160px;max-width:280px;font-size:12px;color:var(--ink2)}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><b id="brandTitle">UKI Free-to-Play Search Demand</b><span id="brandSub">Free-to-Play · Google Trends · United Kingdom</span></div>
+  <div class="navsec">Demand</div>
+  <a data-k="overview" href="#overview"><i>01</i>Overview</a>
+  <a data-k="weekly" href="#weekly"><i>02</i>Weekly Analysis</a>
+  <a data-k="monthly" href="#monthly"><i>03</i>Monthly Analysis</a>
+  <a data-k="category" href="#category"><i>04</i>FTP Category Trends</a>
+  <a data-k="competitors" href="#competitors"><i>05</i>Competitors</a>
+  <a data-k="event" href="#event"><i>06</i>Event Demand</a>
+  <a data-k="outlook" href="#outlook"><i>07</i>Outlook (26 weeks)</a>
+  <div class="navsec">Outputs</div>
+  <a data-k="reporting" href="#reporting"><i>08</i>Reporting &amp; Exports</a>
+  <div class="navfoot">Google Trends index values are relative interest (0–100), not search volumes. UK only (geo GB). Weeks run Monday to Sunday. <span class="jp"></span>dashed gold lines mark big Super 6 and ITV7 jackpot wins.<br><a data-k="reporting" href="#reporting">Data status &amp; limitations</a><br><br><span id="credit"></span></div>
+</aside>
+
+<div class="main">
+<div class="topbar"><h1 id="pageTitle">Overview</h1>
+  <div class="vt"><label>View</label><div class="seg" id="vertical" title="Filters every tab: Sports FTP (Super 6, ITV7, fantasy, predictions), Gaming FTP (Super Spins, Prize Machine, free spins) or both"><button data-v="all" aria-pressed="true">All FTP</button><button data-v="sports" aria-pressed="false">Sports FTP</button><button data-v="gaming" aria-pressed="false">Gaming FTP</button></div></div>
+  <span class="st"><span id="status"></span> <button class="btn" id="getLatest" type="button" title="Download the newest data (refreshed daily on GitHub) into this dashboard">⟳ Get latest data</button></span></div>
+
+<!-- ============ 01 OVERVIEW ============ -->
+<section class="page" id="p-overview">
+  <p class="eyebrow">01 · Monday-morning view</p>
+  <h2>UKI Free-to-Play Search Demand<span class="vchip" id="ovVert"></span></h2>
+  <p class="lede" id="ovLede"></p>
+  <div class="controls">
+    <div class="ctl"><label>Period</label><div class="seg" id="ovPeriod"><button data-v="week" aria-pressed="true">Last completed week</button><button data-v="mtd" aria-pressed="false">Month to date</button></div></div>
+    <div class="ctl" id="ovWxCtl"><label>Overlay</label><label class="chk"><input type="checkbox" id="ovWx"> UK rainfall (exploratory)</label></div>
+  </div>
+  <div class="tiles two" id="ovTiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3 id="ovChartTitle">Combined demand, daily<i class="info" data-tip="The headline FTP topics combined (listed in the topics table below; context topics such as Sky Sports, ITV and the football competitions are shown but not combined). Each topic is a Google Trends topic or search term, UK, daily. The % figures on this page come from a separate Google Trends pull of just the compared periods (as on the Google Trends site), so low-volume terms are not rounded away. The chart uses the 120-day daily series: each topic is indexed so its last-year average over the same 120 days = 100, then they are averaged with equal weight. Lines are simple daily values (no smoothing). Last year is the same weekdays 364 days earlier. Dashed gold lines are big jackpot wins. Rainfall overlay: UK daily rain (mm, average of six cities, Open-Meteo)."></i></h3>
+      <div class="chartbox"><canvas id="ovChart"></canvas></div><div class="legend" id="ovLegend"></div></div>
+    <div class="card"><h3>What changed<i class="info" data-tip="Written automatically from the numbers on this page for the selected period. 'What drove it' ties the biggest movers to Premier League gameweeks, international breaks and FPL deadlines from the fixture feed. Google Trends, UK."></i></h3><ul class="bul" id="ovBullets"></ul></div>
+  </div>
+  <div class="card secgap"><h3>Topics by FTP category<i class="info" data-tip="Google Trends interest, UK. Each topic is compared with its own history on one scale, so read the % changes, not the index levels across rows. Each category has a combined row (its topics indexed and averaged with equal weight). Low index = the term sits under 3 on its own scale that period, so whole-number rounding makes the % jumpy. Too sparse = Google returned zero days (common for small competitor game names). (context) rows are broad terms shown for context and kept out of the headline."></i></h3><div style="overflow-x:auto"><table id="ovTopics"></table></div></div>
+</section>
+
+<!-- ============ 02 WEEKLY ============ -->
+<section class="page" id="p-weekly">
+  <p class="eyebrow">02 · Week in search</p>
+  <h2>Weekly analysis</h2>
+  <p class="lede">Any completed Monday–Sunday week in the last 120 days, at topic level: week on week, YOY and 2YOY.</p>
+  <div class="controls">
+    <div class="ctl"><label>Week</label><select id="wkWeek"></select></div>
+    <div class="ctl"><label>Topic</label><select id="wkTopic"></select></div>
+  </div>
+  <div class="tiles" id="wkTiles"></div>
+  <div class="grid g2e">
+    <div class="card"><h3 id="wkDayTitle">Day by day<i class="info" data-tip="Drawn like Google Trends' compare time periods: the selected week, the week before and the same weekdays last year (364 days earlier), day by day. For a single topic the three lines come from one Google pull on a shared 0-100 scale (most recent week); for combined views or older weeks they come from the daily series."></i></h3>
+      <div class="chartbox"><canvas id="wkDay"></canvas></div><div class="legend" id="wkDayLegend"></div></div>
+      <div class="card"><h3 id="wkLongTitle">Topic, last 120 days, daily<i class="info" data-tip="Google Trends topic interest, UK, simple daily values (no smoothing), with the same weekdays last year. Shaded: the selected week and major sporting events."></i></h3>
+    <div class="chartbox"><canvas id="wkLong"></canvas></div><div class="legend" id="wkLongLegend"></div></div>
+  </div>
+  <div class="card secgap"><h3>Example queries for selected week<i class="info" data-tip="A handful of example FTP queries under the selected topic (listed in config.json). They are examples only: the topic figures above come from Google's whole topic, which counts every search about it, not from these queries. Columns run week on week, YOY, then 2YOY. Google Trends, UK, daily. 10 per page."></i></h3>
+      <div style="overflow-x:auto"><table id="wkTerms"></table></div><div class="pager" id="wkTermsPager"></div></div>
+  <div class="grid g2e secgap">
+    <div class="card"><h3>Fixture popularity that week<i class="info" data-tip="Every football match in the week scored by competition, club popularity and rivalry (see Event Demand for the method). Covers Premier League, Champions League, Europa League, Championship, League One, League Two, FA Cup, Carabao Cup, Scottish Premiership and home-nation internationals. Source: ESPN public fixtures feed."></i></h3><div id="wkFix"></div></div>
+    <div class="card"><h3>Full fixture list<i class="info" data-tip="Every match in the feed for the selected week, by day, with its popularity score."></i></h3><div id="wkFixAll" style="max-height:460px;overflow:auto"></div></div>
+  </div>
+</section>
+
+<!-- ============ 03 MONTHLY ============ -->
+<section class="page" id="p-monthly">
+  <p class="eyebrow">03 · Month in search</p>
+  <h2>Monthly analysis</h2>
+  <p class="lede">Topic-level months: the long-term monthly average, and month to date against the same days last year.</p>
+  <div class="controls">
+    <div class="ctl"><label>Topic</label><select id="moTopic"></select></div>
+    <div class="ctl"><label>Month</label><select id="moMonth"></select></div>
+  </div>
+  <div class="tiles three" id="moTiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3 id="moLongTitle">Monthly average, last 24 months<i class="info" data-tip="Google Trends topic interest, UK, weekly (five-year series), averaged by month. The latest bar is month to date (MTD) and only uses completed weeks. One scale per topic."></i></h3>
+      <div class="chartbox"><canvas id="moLong"></canvas></div><div class="legend" id="moLongLegend"></div></div>
+    <div class="card"><h3>Example queries in this topic<i class="info" data-tip="Examples only: the topic figures come from Google's whole topic, not from these queries. Each example query under the selected topic for the selected month (or month to date), against the same days last year. Google Trends, UK, daily."></i></h3><div style="overflow-x:auto"><table id="moQueries"></table></div></div>
+  </div>
+  <div class="card secgap"><h3 id="moDailyTitle">Month to date, daily<i class="info" data-tip="Google Trends topic interest, UK, daily, for the selected month against the same weekdays last year and two years ago."></i></h3>
+    <div class="chartbox short"><canvas id="moDaily"></canvas></div><div class="legend" id="moDailyLegend"></div></div>
+</section>
+
+<!-- ============ 04 FTP CATEGORY TRENDS ============ -->
+<section class="page" id="p-category">
+  <p class="eyebrow">04 · What kind of free game</p>
+  <h2>FTP category trends<span class="vchip" id="catVert"></span></h2>
+  <p class="lede">Demand by type of free-to-play game: Prediction, Fantasy, Trivia and Elimination (and the gaming categories in the Gaming view). Each category is its topics indexed to their own history and averaged, so categories can be compared on % change and shape, not on size.</p>
+  <div class="controls">
+    <div class="ctl"><label>Period</label><div class="seg" id="catPeriod"><button data-v="week" aria-pressed="true">Last completed week</button><button data-v="mtd" aria-pressed="false">Month to date</button></div></div>
+    <div class="ctl"><label>History</label><div class="seg" id="catRange"><button data-v="1" aria-pressed="false">1 year</button><button data-v="2" aria-pressed="true">2 years</button><button data-v="5" aria-pressed="false">5 years</button></div></div>
+  </div>
+  <div class="catgrid" id="catTiles"></div>
+  <div class="card"><h3 id="catChartTitle">Category demand, weekly<i class="info" data-tip="Google Trends, UK, weekly (five-year series). Each topic is indexed so its own average over the last two years = 100, then the topics in a category are averaged with equal weight. A line above 100 means the category is running above its two-year norm. Dashed gold lines are big jackpot wins; shaded bands are major sporting events."></i></h3>
+    <div class="chartbox tall"><canvas id="catChart"></canvas></div><div class="legend" id="catLegend"></div></div>
+  <div class="card secgap"><h3>Category scorecard<i class="info" data-tip="WOW / MOM and YOY use exactly the same figures as the Overview combined rows. 13-week momentum: last 13 weeks vs the 13 before (weekly series). Outlook: the 26-week forecast's next 13 weeks vs the same 13 weeks last year (Outlook tab method)."></i></h3><div style="overflow-x:auto"><table id="catTable"></table></div></div>
+</section>
+
+<!-- ============ 05 COMPETITORS ============ -->
+<section class="page" id="p-competitors">
+  <p class="eyebrow">05 · Competitor FTP games</p>
+  <h2>Competitor comparison</h2>
+  <p class="lede">Search interest in competitor free-to-play games against Super 6 and ITV7. Most competitor game names are small in Google search, so many show as too sparse; that itself says how much branded demand they have built.</p>
+  <div class="controls">
+    <div class="ctl"><label>Games</label><div class="seg" id="cpSport"><button data-v="football" aria-pressed="true">Football prediction</button><button data-v="racing" aria-pressed="false">Racing prediction</button><button data-v="all" aria-pressed="false">All</button></div></div>
+    <div class="ctl"><label>History</label><div class="seg" id="cpRange"><button data-v="1" aria-pressed="false">1 year</button><button data-v="2" aria-pressed="true">2 years</button><button data-v="5" aria-pressed="false">5 years</button></div></div>
+  </div>
+  <div class="card"><h3 id="cpChartTitle">Competitor search interest, weekly, one scale<i class="info" data-tip="Google Trends, UK, weekly. All games sit on ONE scale: each Google request holds up to five terms and always includes Super 6, so the requests can be joined through it (like the betting dashboard's brand chart). Higher line = more searches for that game name. A flat line on zero means Google has too little search to report."></i></h3>
+    <div class="chartbox tall"><canvas id="cpChart"></canvas></div><div class="legend" id="cpLegend"></div></div>
+  <div class="card secgap"><h3>Competitor games<i class="info" data-tip="Game details from the FTP team's competitor slides. 4-wk level: average weekly interest over the last four weeks on the shared scale (Super 6 = its own level). vs LY and 13-wk momentum use each game's own series, so low-volume games are compared fairly with their own history. Too sparse = Google reported zero for most weeks."></i></h3><div style="overflow-x:auto"><table id="cpTable"></table></div></div>
+  <div class="card secgap note"><h3>Reading this view</h3><ul class="bul" id="cpNotes"></ul></div>
+</section>
+
+<!-- ============ 06 EVENT DEMAND ============ -->
+<section class="page" id="p-event">
+  <p class="eyebrow">06 · Fixtures and events</p>
+  <h2>Event Demand</h2>
+  <p class="lede">How strong the football fixture list is, day by day, against the previous period and the same period last year. Super 6 and FPL entries follow Premier League gameweeks closely, so this is the first place to look when FTP demand moves. <span class="adstar">★</span> marks matches with in-stadium FTP advertising (listed in <code>data/ftp_ads.json</code>).</p>
+  <div class="controls">
+    <div class="ctl"><label>View</label><div class="seg" id="evView"><button data-v="week" aria-pressed="true">Weekly</button><button data-v="month" aria-pressed="false">Monthly</button></div></div>
+    <div class="ctl" id="evWeekCtl"><label>Week</label><select id="evWeek"></select></div>
+    <div class="ctl" id="evMonthCtl" style="display:none"><label>Month</label><select id="evMonth"></select></div>
+  </div>
+  <div class="tiles five" id="evTiles"></div><div class="tiles" id="evAdTiles" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+  <div class="grid g2e">
+    <div class="card" style="grid-column:1/-1"><h3 id="evDayTitle">Popularity score by day and competition<i class="info" data-tip="Sum of match popularity scores per day, stacked by competition. Source: ESPN public fixtures feed. Scores are a judgement-based guide to expected UK interest, not measured audiences."></i></h3>
+      <div class="chartbox"><canvas id="evDay"></canvas></div><div class="legend" id="evDayLegend"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>By competition: number of fixtures and popularity score<i class="info" data-tip="Left block counts matches; right block sums popularity scores. Previous = the week or month before; Last year = 364 days earlier for weeks, the same calendar month for months. Premier League is listed first."></i></h3><div style="overflow-x:auto"><table id="evComp"></table></div>
+      <h3 style="margin-top:14px">Weekend vs midweek<i class="info" data-tip="Midweek = Monday to Thursday. Weekend = Friday to Sunday."></i></h3><table id="evSplit"></table></div>
+  </div>
+  <div class="grid g2e secgap">
+    <div class="card"><h3 id="evTrendTitle">This season vs last season<i class="info" data-tip="Total fixture popularity score per week (or month), this season against the equivalent period last season."></i></h3>
+      <div class="chartbox"><canvas id="evTrend"></canvas></div><div class="legend" id="evTrendLegend"></div></div>
+    <div class="card"><h3 id="evTopTitle">Most popular fixtures<i class="info" data-tip="Highest-scoring matches in the selected period, with the reasons behind each score."></i></h3><div id="evTop" style="max-height:420px;overflow:auto"></div>
+      <h3 style="margin-top:14px">Same period last year<i class="info" data-tip="Highest-scoring matches in the same week (364 days earlier) or calendar month last year."></i></h3><div id="evTopLY"></div></div>
+  </div>
+  <div class="grid g2e secgap">
+    <div class="card"><h3>Other key events in this period<i class="info" data-tip="Racing, darts, tournaments and market dates from the sporting calendar file (data/fixtures.json). Dates marked approx. are not confirmed."></i></h3><div id="evOther"></div></div>
+    <div class="card note" id="evHow"></div>
+  </div>
+</section>
+
+<!-- ============ 07 OUTLOOK ============ -->
+<section class="page" id="p-outlook">
+  <p class="eyebrow">07 · Next six months</p>
+  <h2>Outlook (26 weeks)</h2>
+  <p class="lede"><b>Estimated Google Trends interest, next 26 weeks.</b> A directional seasonal forecast of each topic for planning content and campaigns, not a prediction of search volumes.</p>
+  <div class="controls"><div class="ctl"><label>Topic</label><select id="fcTopic"></select></div></div>
+  <div class="tiles" id="fcTiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3 id="fcTitle">Forecast<i class="info" data-tip="Google Trends topic interest, UK, weekly. Solid line: actual. Dashed line: forecast. Shaded band: the range implied by the two previous years."></i></h3>
+      <div class="chartbox tall"><canvas id="fcChart"></canvas></div><div class="legend" id="fcLegend"></div></div>
+    <div class="card"><h3>What it is and how it is made<i class="info" data-tip="Method note for the forecast."></i></h3>
+      <div class="note" id="fcHow"></div>
+      <h3 style="margin-top:12px">Biggest weeks ahead</h3><div id="fcPeaks"></div></div>
+  </div>
+</section>
+
+
+<!-- ============ 08 REPORTING ============ -->
+<section class="page" id="p-reporting">
+  <p class="eyebrow">08 · Share it</p>
+  <h2>Reporting &amp; Exports</h2>
+  <p class="lede">Copy-ready weekly flash and CSV exports. Every chart also has PNG buttons to copy or download it.</p>
+  <div class="grid g2e">
+    <div class="card"><h3>Weekly flash (plain text)<i class="info" data-tip="Written from the Overview numbers for the last completed week. Plain characters only, so it pastes cleanly into email, Slack or Teams."></i></h3>
+      <div style="display:flex;justify-content:flex-end;margin:-4px 0 6px"><button class="btn dark" id="copyFlash">Copy</button></div><pre class="flash" id="flash"></pre></div>
+    <div class="card"><h3>Exports (CSV)<i class="info" data-tip="Raw data behind the dashboard. Google Trends, UK."></i></h3><div id="exports" style="display:flex;flex-direction:column;gap:8px"></div></div>
+  </div>
+  <div class="card secgap"><h3>Data status<i class="info" data-tip="When each dataset last refreshed. If Google blocks a request the last good data is kept and the row shows as stale."></i></h3><p class="note" id="statusNote"></p><div style="overflow-x:auto;max-height:420px"><table id="statusTable"></table></div></div>
+  <div class="card secgap note"><h3>Limitations</h3><ul class="bul">
+    <li>Google Trends is relative interest, not search volume. A falling index can sit alongside flat absolute searches.</li>
+    <li>Each topic and query is on its own scale. Compare % changes across rows, not index levels.</li>
+    <li>Search demand is context for FTP performance (entries, players), not a measure of it: a fall in both supports the read, a fall in one only is worth a closer look.</li>
+    <li>Most FTP game names (Super 6, ITV7, competitor games) have no Google Trends topic, so they are tracked as search terms: only that exact wording counts. Some are ambiguous (Super 6 also matches Scottish rugby's Super6; Golden Goals and 6 Scores are generic phrases).</li>
+    <li>Low-volume terms come back with zero days and are marked too sparse to compare.</li>
+    <li>Competitor games on one scale are joined through Super 6. This is not Share of Search, which is a separate metric from Google's own data.</li>
+    <li>Fixture popularity is a judgement-based score, not a measured audience. The weather overlay is exploratory: correlation is not cause.</li>
+  </ul></div>
+</section>
+</div>
+
+<script id="analytics">
+/* ---------- pure analytics (no DOM) ---------- */
+const WEEK = 7*864e5, DAY = 864e5;
+function groupSeries(G, gid, term){
+  const g = G[gid]; if(!g) return null;
+  const i = g.terms.indexOf(term); if(i<0) return null;
+  return g.t.map((t,k)=>({x:t*1000, y:g.v[k][i], partial:!!g.p[k]}));
+}
+function complete(s){ return s.filter(p=>!p.partial); }
+function mean(a){ a=a.filter(v=>v!==undefined && v!==null && !Number.isNaN(v)); return a.length? a.reduce((x,y)=>x+y,0)/a.length : NaN; }
+function median(a){ if(!a.length) return NaN; const b=[...a].sort((x,y)=>x-y); const m=b.length>>1; return b.length%2?b[m]:(b[m-1]+b[m])/2; }
+function pct(a,b){ return (b>0 && isFinite(a)) ? (a/b-1)*100 : NaN; }
+function smooth(s,n){ if(n<=1) return s; return s.map((p,i)=>{ const w=s.slice(Math.max(0,i-n+1),i+1).map(q=>q.y); return {...p, y: mean(w)}; }); }
+function yoy(s, n=4){
+  const c = complete(s); const L=c.length;
+  if(L < 52+n) return {now:NaN, ly:NaN, chg:NaN};
+  const now = mean(c.slice(L-n).map(p=>p.y)), ly = mean(c.slice(L-n-52, L-52).map(p=>p.y));
+  return {now, ly, chg:pct(now,ly)};
+}
+function momentum(s, n=13){
+  const c = complete(s), L=c.length; if(L<2*n) return NaN;
+  return pct(mean(c.slice(L-n).map(p=>p.y)), mean(c.slice(L-2*n,L-n).map(p=>p.y)));
+}
+function stitchBrands(G, gids, anchor){
+  const base = G[gids[0]]; const baseIdx = base.terms.indexOf(anchor);
+  const baseMap = new Map(base.t.map((t,k)=>[t, base.v[k][baseIdx]]));
+  const out = {};
+  for(const gid of gids){
+    const g = G[gid]; if(!g) continue;
+    const ai = g.terms.indexOf(anchor); let sb=0, sg=0;
+    g.t.forEach((t,k)=>{ if(baseMap.has(t) && !g.p[k]){ sb+=baseMap.get(t); sg+=g.v[k][ai]; } });
+    const f = sg>0 ? sb/sg : 1;
+    g.terms.forEach((term,i)=>{ if(out[term]) return; out[term] = g.t.map((t,k)=>({x:t*1000, y:g.v[k][i]*f, partial:!!g.p[k]})); });
+  }
+  return out;
+}
+function shareOfSearch(brandSeries, brands, n=4, offset=0){
+  const vals = {}; let tot=0;
+  for(const b of brands){ const c = complete(brandSeries[b]); const L=c.length; const v = mean(c.slice(L-n-offset, L-offset).map(p=>p.y)); vals[b]=v; tot+=v; }
+  const sh={}; for(const b of brands) sh[b]= tot>0 ? vals[b]/tot*100 : NaN; return sh;
+}
+function forecast(s, H=26, years=2, originBack=0){
+  const c = complete(s); const L = c.length - originBack; if(L < 52*years+12) return null;
+  const a = c.map(p=>p.y); const last = L-1;
+  const win = (idx)=> mean([a[idx-1],a[idx],a[idx+1]]);
+  const lyRecent=[]; for(let k=1;k<=years;k++) lyRecent.push(mean(a.slice(L-8-52*k, L-52*k)));
+  let r = mean(a.slice(L-8, L)) / mean(lyRecent); if(!isFinite(r)||r<=0) r=1; r = Math.min(2, Math.max(0.5, r));
+  const out=[];
+  for(let h=1; h<=H; h++){
+    const per=[]; for(let k=1;k<=years;k++){ const idx = last + h - 52*k; if(idx>=1) per.push(win(idx)); }
+    if(!per.length) break;
+    out.push({x: c[last].x + h*WEEK, y: mean(per)*r, lo: Math.min(...per)*r, hi: Math.max(...per)*r});
+  }
+  return {points:out, trend:r};
+}
+function backtest(s, H=26){
+  const f = forecast(s, H, 2, H); if(!f) return NaN;
+  const act = new Map(complete(s).map(p=>[p.x,p.y])); let sa=0, sf=0;
+  for(const p of f.points){ const y = act.get(p.x); if(y===undefined) continue; sa+=y; sf+=p.y; }
+  return sa>0 ? Math.abs(sf-sa)/sa*100 : NaN;
+}
+function weekOverlaps(wx, ev){ const s = Date.parse(ev.start), e = Date.parse(ev.end||ev.start) + DAY - 1; return wx <= e && wx + WEEK - 1 >= s; }
+function eventUplift(s, ev, pre=6){
+  const c = complete(s); const idx = c.map((p,i)=>weekOverlaps(p.x,ev)?i:-1).filter(i=>i>=0);
+  if(!idx.length || idx[0] < pre) return NaN;
+  return pct(mean(idx.map(i=>c[i].y)), median(c.slice(idx[0]-pre, idx[0]).map(p=>p.y)));
+}
+function matchScore(m, FP, uk){
+  const W = FP.competition_weight[m.code] ?? 0.2; const intl = /^fifa\.|^uefa\.nations/.test(m.code); const why=[];
+  const tierOf = t => { for(const [name,tr] of Object.entries(FP.club_tiers)) if(tr.teams.includes(t)) return [tr.score,name]; return null; };
+  const p = t => { if(intl) return FP.nations[t]!==undefined ? [FP.nations[t],'home nation'] : [FP.default_other,null]; return tierOf(t) || [uk.has(t)?FP.default_uk_club:FP.default_other, null]; };
+  const [pa,la]=p(m.home), [pb,lb]=p(m.away); const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+  let s = W*(0.5+pa+pb);
+  if(la==='big club' && lb==='big club') why.push('Big-club clash'); else { if(la) why.push(cap(la)+': '+m.home); if(lb) why.push(cap(lb)+': '+m.away); }
+  if((FP.rivalries||[]).some(([a,b])=>(a===m.home&&b===m.away)||(a===m.away&&b===m.home))){ s*=FP.rivalry_multiplier; why.push('Rivalry'); }
+  const isUk = t => uk.has(t) || ['big club','well-supported club'].includes((tierOf(t)||[])[1]);
+  if(/^uefa\.(champions|europa)/.test(m.code) && !isUk(m.home) && !isUk(m.away)){ s*=FP.no_uk_club_multiplier; why.push('No UK club'); }
+  return {score:s, reasons:why};
+}
+function cleanRelated(list){ return (list||[]).filter(([q])=> !/www\.|https?:|\.blog|\.sbs|\.xyz|\.top\b|[\u{1F1E6}-\u{1F1FF}]/u.test(q)); }
+
+/* ----- daily year-on-year (multi-range) ----- */
+function yoyDaily(Y){ /* Y = {t:[start s x3], v:[[...]x3], p:[[...]x3]} */
+  const n = Y.v[0].length; let last = n-1; while(last>0 && Y.p[0][last]) last--;
+  const x0 = Y.t[0]*1000;
+  return {n, last, x:i=>x0+i*DAY, ty:Y.v[0], ly:Y.v[1]||[], ly2:Y.v[2]||[]};
+}
+function mondays(D){ /* start indices of complete Mon-Sun weeks */
+  const out=[]; for(let i=0;i+6<=D.last;i++){ if(new Date(D.x(i)).getUTCDay()===1) out.push(i); } return out;
+}
+function avgRange(arr,a,b){ return mean(arr.slice(Math.max(0,a), b+1)); }
+function weekStats(D, s){
+  const e=s+6; const cur=avgRange(D.ty,s,e);
+  const prev = s-7>=0 ? avgRange(D.ty,s-7,s-1) : NaN;
+  const prev4 = s-28>=0 ? avgRange(D.ty,s-28,s-1) : NaN;
+  const ly=avgRange(D.ly,s,e), ly2=avgRange(D.ly2,s,e);
+  const zeros = D.ty.slice(s,e+1).concat(D.ly.slice(s,e+1)).filter(v=>v===0).length;
+  return {cur, prev, prev4, ly, ly2, zeros, vsPrev:pct(cur,prev), vsPrev4:pct(cur,prev4), vsLY:pct(cur,ly), vsLY2:pct(cur,ly2)};
+}
+function monthStats(D, y, m, toIdx){ /* calendar month (UTC) within series; returns null if month start not covered */
+  let a=-1, b=-1;
+  for(let i=0;i<=D.last;i++){ const d=new Date(D.x(i)); if(d.getUTCFullYear()===y && d.getUTCMonth()===m){ if(a<0) a=i; b=i; } }
+  if(a<0) return null;
+  if(new Date(D.x(a)).getUTCDate()!==1) return null;
+  if(toIdx!==undefined) b=Math.min(b,toIdx);
+  const cur=avgRange(D.ty,a,b), ly=avgRange(D.ly,a,b), ly2=avgRange(D.ly2,a,b);
+  const span=D.ty.slice(a,b+1).concat(D.ly.slice(a,b+1)); const zeroShare=span.filter(v=>v===0).length/span.length;
+  return {a,b,cur,ly,ly2,zeroShare,vsLY:pct(cur,ly),vsLY2:pct(cur,ly2)};
+}
+function signal(st){
+  /* low-volume terms come back from Google with zero days (privacy threshold): too sparse to compare */
+  if(!isFinite(st.cur) || st.cur < 3 || st.zeros >= 2) return 'insufficient';
+  const v = st.vsLY; if(!isFinite(v)) return 'insufficient';
+  return v >= 15 ? 'above' : v <= -15 ? 'below' : 'normal';
+}
+function isoWeek(ms){ const d=new Date(ms); const t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())); const day=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-day); const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return {w:Math.ceil(((t-y0)/864e5+1)/7), y:t.getUTCFullYear()}; }
+</script>
+<script>
+/* ======================= rendering ======================= */
+const T = window.TRENDS, FX = (window.FIXTURES||{events:[]}).events||[];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const SER = [1,2,3,4,5,6,7,8].map(i=>css('--s'+i));
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* clean text from Google (odd spacing, control characters, mis-encoded punctuation) */
+const clean = s => String(s).normalize('NFKC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028\u2029\ufeff]/g,'').replace(/\u00e2\u20ac\u2122|\u2019|\u2018/g,"'").replace(/\u00e2\u20ac\u0153|\u201c|\u201d/g,'"').replace(/\u00e2\u20ac\u201c|\u00e2\u20ac\u201d|\u2013|\u2014/g,'-').replace(/\u00c2(?=\s|$)/g,'').replace(/\s+/g,' ').trim();
+const sgn = v => !isFinite(v) ? '–' : (v>0?'▲ +':v<0?'▼ ':'')+(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+'%';
+const sgnPlain = v => !isFinite(v) ? 'n/a' : (v>0?'+':'')+(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+'%';
+const cls = v => !isFinite(v) ? 'flat' : v>0.5 ? 'up' : v<-0.5 ? 'down' : 'flat';
+const chip = v => `<span class="chip ${cls(v)}">${sgn(v)}</span>`;
+const fmtD = (x,o={day:'numeric',month:'short'}) => new Date(x).toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+const fmtDY = x => fmtD(x,{day:'numeric',month:'short',year:'numeric'});
+const fmtM = x => fmtD(x,{month:'short',year:'numeric'});
+const ascii = s => String(s).replace(/£/g,'GBP ').replace(/[–—]/g,'-').replace(/·/g,'|').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x20-\x7e\n]/g,'');
+const NOW = Date.now(), YEAR = 364*DAY;
+const G = T.groups||{}, Y = T.yoy||{}, CFG = T.config||{}, REL = T.related||{};
+/* ---------- Sports / Gaming toggle ----------
+   The view lives in the address (?vertical=sports or ?vertical=gaming, nothing = all), so a link opens the same view
+   and every tab, combined figure and flash is built for it. Changing it reloads the page. */
+const VERTS = CFG.verticals||{sports:'Sports FTP',gaming:'Gaming FTP'};
+const VERT = (()=>{ try{ const v=new URLSearchParams(location.search).get('vertical'); return VERTS[v]?v:'all'; }catch(e){ return 'all'; } })();
+const VERTNAME = VERT==='all' ? 'All FTP' : VERTS[VERT];
+const inVert = t => VERT==='all' || (t.vertical||'sports')===VERT;
+document.querySelectorAll('#vertical button').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.v===VERT);
+  b.addEventListener('click',e=>{ e.stopPropagation(); const v=b.dataset.v; if(v===VERT) return; const u=new URL(location.href); if(v==='all') u.searchParams.delete('vertical'); else u.searchParams.set('vertical',v); location.href=u.toString(); }); });
+const TOPICS = (CFG.topics||[]).filter(t=>Y[t.term] && inVert(t));
+const COMB = TOPICS.filter(t=>t.in_combined!==false); /* topics in the combined headline: every FTP topic; context topics set in_combined:false */
+/* ---------- big jackpot wins (data/jackpots.json), drawn on every time chart; sports games, so hidden in the Gaming view ---------- */
+const JP = VERT==='gaming' ? [] : ((window.FIXTURES||{}).jackpots||[]).map(j=>({...j, x:Date.parse(j.date+'T00:00:00Z')})).filter(j=>isFinite(j.x)).sort((a,b)=>a.x-b.x);
+const money = a => '£'+(a>=1e6 ? (a/1e6).toFixed(a%1e6?1:0)+'m' : Math.round(a/1e3)+'k');
+const jpShort = j => `${j.game.replace(/^Super 6$/,'S6').replace(/^ITV7 Racing$/,'ITV7 R').replace(/^ITV7 Football$/,'ITV7 F')} ${money(j.amount)}`;
+const jpLong = j => `${j.game} jackpot won: ${money(j.amount)} (${new Date(j.x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})})`;
+const jpIn = (a,b) => JP.filter(j=>j.x>=a && j.x<=b);
+/* ---------- UK weather (Open-Meteo, six-city average): rain mm and mean temperature by day ---------- */
+const WX = (T.weather&&T.weather.dates&&T.weather.dates.length) ? T.weather : null;
+const WXMAP = new Map(WX ? WX.dates.map((d,i)=>[Date.parse(d+'T00:00:00Z'),{rain:WX.rain[i],temp:WX.temp[i]}]) : []);
+const BRANDLIST = CFG.brands||[];
+const BLABEL = Object.fromEntries(BRANDLIST.map(b=>[b.term,b.label]));
+const OURS = CFG.our_brands||[];
+const PORT = CFG.portfolio_label||'Our brands';
+const AMBIG = CFG.ambiguous_terms||['coral'];
+const DD = {}; for(const t of Object.keys(Y)){ DD[t]=yoyDaily(Y[t]); DD[t].term=t; }
+const REF = TOPICS.length ? DD[TOPICS[0].term] : DD[Object.keys(DD)[0]];
+const aligned = t => DD[t] && REF && DD[t].x(0)===REF.x(0) && DD[t].n===REF.n;
+const WEEKS = REF ? mondays(REF) : [];
+const LASTW = WEEKS[WEEKS.length-1];
+const label = t => { const tp=(CFG.topics||[]).find(x=>x.term===t); return tp?tp.label:(BLABEL[t]||t); };
+
+Chart.defaults.font.family='system-ui,-apple-system,"Segoe UI",sans-serif'; Chart.defaults.font.size=11.5;
+Chart.defaults.color=css('--muted'); Chart.defaults.borderColor=css('--grid');
+
+document.getElementById('brandTitle').textContent=(CFG.title||'UKI Free-to-Play Search Demand').replace(/ Dashboard$/,'');
+document.getElementById('brandSub').textContent=CFG.subtitle||'Free-to-Play · Google Trends · United Kingdom';
+['ovVert','catVert'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=VERTNAME; });
+document.getElementById('credit').textContent=CFG.credit||'';
+
+/* status pill */
+(function(){
+  const st=T.status||{}; const stale=Object.entries(st).filter(([k,v])=>v.error).map(([k])=>k);
+  const p = T.pulled? new Date(T.pulled):null; const age = p?(Date.now()-p)/864e5:0;
+  document.getElementById('status').innerHTML = `UK · Google Trends · ${p? 'refreshed '+p.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC':''} ` +
+    (window.LIVE? '<span class="pill" title="Using the newest data downloaded from GitHub">✓ latest data</span> ' : '') + (stale.length? `<span class="pill warnp" title="${esc(stale.join(', '))}">⚠ ${stale.length} stale</span>` : age>1.5 ? `<span class="pill warnp" title="${window.SNAPSHOT?'Press Get latest data to load the newest daily refresh.':'The refresh has not run recently.'}">⚠ data ${Math.floor(age)} day${Math.floor(age)>1?'s':''} old${window.SNAPSHOT?' · snapshot':''}</span>` : (window.LIVE?'':`<span class="pill">✓ fresh${window.SNAPSHOT?' · snapshot':''}</span>`));
+})();
+
+/* info icons: hover / focus tooltips */
+document.querySelectorAll('i.info').forEach(el=>{ el.setAttribute('tabindex','0'); el.setAttribute('role','note'); el.setAttribute('aria-label',el.dataset.tip); el.textContent='i'; });
+
+/* ---------- fixtures ---------- */
+const fixturePlugin = { id:'fixtures',
+  beforeDatasetsDraw(chart,_a,opts){
+    if(!opts||(!opts.show&&!opts.jp)) return;
+    const {ctx, chartArea:{top,bottom,left,right}, scales:{x}} = chart; if(!x || x.type!=='linear') return;
+    ctx.save(); let lastLabel=-1e9;
+    /* jackpot wins: dashed gold line with a short label (S6 = Super 6, ITV7 R / F = ITV7 Racing / Football) */
+    if(opts.jp){ let lastJ=-1e9; ctx.font='10px system-ui';
+      for(const j of JP){ const xp=x.getPixelForValue(j.x); if(xp<left-1||xp>right+1) continue;
+        ctx.strokeStyle='#b8860b'; ctx.lineWidth=1.3; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(xp,top); ctx.lineTo(xp,bottom); ctx.stroke(); ctx.setLineDash([]);
+        if(xp-lastJ>=12){ lastJ=xp; ctx.fillStyle='#8a6508'; ctx.save(); ctx.translate(xp-3,bottom-4); ctx.rotate(-Math.PI/2); ctx.fillText('★ '+jpShort(j),0,0); ctx.restore(); } } }
+    if(!opts.show){ ctx.restore(); return; }
+    if(opts.hl){ const x0=Math.max(left,x.getPixelForValue(opts.hl[0])), x1=Math.min(right,x.getPixelForValue(opts.hl[1])); if(x1>x0){ ctx.fillStyle='rgba(235,104,52,0.13)'; ctx.fillRect(x0,top,x1-x0,bottom-top); } }
+    for(const ev of FX){
+      if(ev.type==='tv' || ev.type==='regulation') continue; if(ev.tier>(opts.tier||1)) continue;
+      const s=Date.parse(ev.start), e=Date.parse(ev.end||ev.start)+DAY;
+      let x0=x.getPixelForValue(s), x1=x.getPixelForValue(e); if(x1<left||x0>right) continue;
+      x0=Math.max(left,x0); x1=Math.min(right,Math.max(x1,x0+2));
+      ctx.fillStyle = ev.type==='racing'? css('--band2') : css('--band'); ctx.fillRect(x0,top,x1-x0,bottom-top);
+      if(opts.labels && x0-lastLabel>=14){ lastLabel=x0; ctx.fillStyle=css('--muted'); ctx.font='10px system-ui'; ctx.save(); ctx.translate(x0+3,top+4); ctx.rotate(Math.PI/2); ctx.fillText(ev.name.replace(/ \(.*\)/,''),0,0); ctx.restore(); }
+    }
+    if(opts.today){ const xt=x.getPixelForValue(NOW); if(xt>left&&xt<right){ ctx.strokeStyle=css('--ink2'); ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(xt,top); ctx.lineTo(xt,bottom); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle=css('--ink2'); ctx.font='11px system-ui'; ctx.fillText('today',xt+4,bottom-6);} }
+    ctx.restore();
+  }};
+Chart.register(fixturePlugin);
+const eventsAt = (a,b)=>FX.filter(ev=>{ const s=Date.parse(ev.start), e=Date.parse(ev.end||ev.start)+DAY-1; return s<=b && e>=a && ev.type!=='tv'; });
+const MATCHES = ((window.FIXTURES||{}).matches||[]).map(r=>({code:r[0], x:Date.parse(r[1]), home:r[2], away:r[3], score:r[4]}));
+/* in-stadium FTP advertising (data/ftp_ads.json): every home match at a listed club (optionally within from/to), or single listed matches */
+const ADS = (window.FIXTURES||{}).ftp_ads || {clubs:[],matches:[]};
+const ukDay = x => new Date(x).toLocaleDateString('en-CA',{timeZone:'Europe/London'}); /* YYYY-MM-DD, UK date */
+const HAS_ADS = (ADS.clubs||[]).length + (ADS.matches||[]).length > 0;
+for(const m of MATCHES){ const d=ukDay(m.x);
+  m.ad = (ADS.matches||[]).some(a=>a.date===d && (!a.home||a.home===m.home) && (!a.away||a.away===m.away)) ||
+         (ADS.clubs||[]).some(c=>{ const o=typeof c==='string'?{name:c}:c; return o.name===m.home && (!o.from||d>=o.from) && (!o.to||d<=o.to); }); }
+const AD = m => m.ad ? '<span class="adstar" title="In-stadium FTP advertising">★</span>' : '';
+const LEAGUE = (window.FIXTURES||{}).leagues||{};
+const matchesIn = (a,b)=>MATCHES.filter(m=>m.x>=a && m.x<=b);
+const FP = CFG.fixture_popularity || null;
+const UKSET = new Set(MATCHES.filter(m=>['eng.1','eng.2','eng.3','eng.4','sco.1'].includes(m.code)).flatMap(m=>[m.home,m.away]));
+if(FP) for(const m of MATCHES){ const r=matchScore(m,FP,UKSET); m.pop=r.score; m.why=r.reasons; }
+const LPAL = {'eng.1':'#2a78d6','uefa.champions':'#0b1f3a','uefa.europa':'#eb6834','eng.2':'#eda100','eng.3':'#c9a227','eng.4':'#e0c97a','eng.fa':'#e34948','eng.league_cup':'#1baf7a','sco.1':'#6250d6','uefa.nations':'#e87ba4','fifa.worldq.uefa':'#008300','fifa.friendly':'#9aa4b5'};
+const LCOL = Object.fromEntries(Object.keys(LEAGUE).map((k,i)=>[k,LPAL[k]||SER[i%SER.length]]));
+
+const tip = ()=>({backgroundColor:'#fff', titleColor:css('--ink'), bodyColor:css('--ink2'), borderColor:css('--ring'), borderWidth:1, padding:9});
+function lineChart(el, datasets, o={}){
+  const old=Chart.getChart(el); if(old) old.destroy();
+  const xs=datasets.flatMap(d=>d.data.map(p=>p.x));
+  const xmin=o.xmin??Math.min(...xs), xmax=o.xmax??Math.max(...xs);
+  return new Chart(el,{type:'line',data:{datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,normalized:true,
+    interaction:{mode:'index',intersect:false}, elements:{point:{radius:0,hoverRadius:4,hitRadius:8},line:{borderWidth:2,tension:o.tension??.25}},
+    scales:{x:{type:'linear',min:xmin,max:xmax,grid:{display:false},border:{color:css('--axis')},ticks:{maxTicksLimit:o.daily?8:10,callback:v=>fmtD(v,o.daily?{day:'numeric',month:'short'}:{month:'short',year:'2-digit'})}},
+            y:{beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{maxTicksLimit:6}},
+            ...(o.y2?{y2:{position:'right',beginAtZero:true,grid:{display:false},border:{display:false},ticks:{maxTicksLimit:5,color:css('--muted')},title:{display:true,text:o.y2,color:css('--muted'),font:{size:10.5}}}}:{})},
+    plugins:{legend:{display:false}, fixtures:{show:o.fixtures!==false,labels:o.labels!==false,today:!!o.today,tier:o.tier||1,hl:o.hl,jp:o.jackpots!==false,daily:!!o.daily},
+      tooltip:{...tip(), filter:it=>it.dataset.label&&!it.dataset.hideTip,
+        callbacks:{title:it=>it.length?(o.daily?fmtD(it[0].parsed.x,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'w/c '+fmtDY(it[0].parsed.x)):'',
+          label:it=>` ${it.dataset.label}: ${it.parsed.y.toFixed(1)}${it.dataset.unit||''}`,
+          afterBody:it=>{ if(!it.length) return ''; const x=it[0].parsed.x, x1=x+(o.daily?DAY:WEEK)-1; const ev=eventsAt(x,x1).map(e=>'● '+e.name), jp=(o.jackpots!==false?jpIn(x,x1):[]).map(j=>'★ '+jpLong(j)); return ev.length||jp.length?['',...jp,...ev]:''; }}}}}});
+}
+function barChart(el, labels, datasets, o={}){
+  const old=Chart.getChart(el); if(old) old.destroy();
+  return new Chart(el,{type:'bar',data:{labels,datasets},options:{indexAxis:o.horizontal?'y':'x',responsive:true,maintainAspectRatio:false,animation:false,
+    scales:{x:{stacked:!!o.stacked,grid:{display:!!o.horizontal,color:css('--grid')},border:{color:css('--axis')},ticks:(o.horizontal&&o.pct)?{callback:v=>v+'%'}:{}},
+            y:{stacked:!!o.stacked,beginAtZero:true,grid:{display:!o.horizontal,color:css('--grid')},border:{display:false},ticks:(!o.horizontal&&o.pct)?{color:css('--ink2'),callback:v=>v+'%'}:{color:css('--ink2')}}},
+    plugins:{legend:{display:false},fixtures:{show:false},tooltip:{...tip(),callbacks:{label:it=>` ${it.dataset.label||''}${it.dataset.label?': ':''}${(o.horizontal?it.parsed.x:it.parsed.y).toFixed(o.dp??1)}${o.pct?'%':''}`}}}}});
+}
+const legend=(el,items)=>{ document.getElementById(el).innerHTML=items.map(([n,c,f])=>`<span><span class="dot" style="background:${c};${f?'opacity:.45':''}"></span>${esc(n)}</span>`).join(''); };
+const weekText = a => { const w=isoWeek(a); return `Wk ${w.w} ${w.y} · ${fmtD(a)} – ${fmtD(a+6*DAY)}`; };
+const segVal = id => document.querySelector(`#${id} button[aria-pressed="true"]`).dataset.v;
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); route(); }));
+
+/* ---------- topic aggregate: each topic indexed to its own last-year average = 100, then averaged ---------- */
+function rebase(D){ const base=mean(D.ly.slice(0,D.last+1)); const f=v=>isFinite(base)&&base>0?v/base*100:NaN; return {n:D.n,last:D.last,x:D.x,ty:D.ty.map(f),ly:D.ly.map(f),ly2:D.ly2.map(f)}; }
+function aggOf(list){ const ds=list.filter(t=>aligned(t.term)).map(t=>rebase(DD[t.term])); if(!ds.length||!REF) return null;
+  const avg=k=>REF.ty.map((_,i)=>mean(ds.map(d=>d[k][i]))); return {n:REF.n,last:REF.last,x:REF.x,ty:avg('ty'),ly:avg('ly'),ly2:avg('ly2'),k:ds.length,agg:true,list}; }
+const CATS = CFG.topic_categories||{}; const catOf = t => t.category||'other';
+const HEADNAME = VERT==='all' ? 'All FTP Topics' : `${VERTNAME} Topics`;
+/* combined options: the headline set, then one per category. Each topic is indexed to itself (its own last-year
+   average = 100) before averaging, so a big topic does not swamp a small one and 0-100 scaling never mixes topics. */
+/* FTP categories with a single topic still get a combined entry, so the FTP Category Trends tab can show all of them */
+const AGGLIST = [['__all',`${HEADNAME} (Combined)`,COMB], ...Object.entries(CATS).map(([k,n])=>['__cat_'+k,`${n} (Combined)`,TOPICS.filter(t=>catOf(t)===k)]).filter(x=>x[2].length>1||(x[2].length===1&&(CFG.ftp_categories||[]).includes(x[0].slice(6))))];
+const AGGS = Object.fromEntries(AGGLIST.map(([k,n,l])=>[k,aggOf(l)]));
+const AGG = AGGS['__all'];
+const isAgg = t => typeof t==='string' && t.startsWith('__');
+const listOf = t => (AGGLIST.find(x=>x[0]===t)||[])[2] || null;
+const aggName = t => (AGGLIST.find(x=>x[0]===t)||[])[1] || label(t);
+const DOF = t => isAgg(t) ? AGGS[t] : DD[t];
+const topicOpts = (withAll=true) => (withAll?['<optgroup label="Combined">'+AGGLIST.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')+'</optgroup>']:[])
+  .concat(Object.entries(CATS).map(([k,n])=>{ const ts=TOPICS.filter(t=>catOf(t)===k); return ts.length?`<optgroup label="${esc(n)}">`+ts.map(t=>`<option value="${esc(t.term)}">${esc(t.label)}</option>`).join('')+'</optgroup>':''; }))
+  .concat(TOPICS.filter(t=>!CATS[catOf(t)]).map(t=>`<option value="${esc(t.term)}">${esc(t.label)}</option>`)).join('');
+const queriesOf = term => isAgg(term) ? (listOf(term)||[]).flatMap(t=>(t.queries||[]).map(q=>[q,t.label])) : ((TOPICS.find(t=>t.term===term)||{}).queries||[]).map(q=>[q,label(term)]);
+const roll = (arr,n=7)=>arr.map((_,i)=>i<n-1?NaN:mean(arr.slice(i-n+1,i+1)));
+
+/* exact-period comparisons: each topic pulled for just the compared weeks (or month to date), so Google
+   scales only those days, as the Google Trends site does. Used for the last completed week and month to date. */
+const CMP = T.compare||{};
+const isoD = x => new Date(x).toISOString().slice(0,10);
+function cmpOne(term, per, a, b){
+  const c=(CMP[per]||{})[term]; if(!c||!c.ranges||c.ranges[0]!==`${isoD(REF.x(a))} ${isoD(REF.x(b))}`) return null;
+  if((c.p||[]).some(r=>r.some(Boolean))) return null; /* a partial (still-filling) day: use the 120-day data instead */
+  const [cur,prev,ly,ly2]=c.v.map(r=>mean(r)); const zeros=c.v[0].concat(c.v[2]).filter(v=>v===0).length;
+  return {cur,prev,ly,ly2,zeros,vsPrev:pct(cur,prev),vsLY:pct(cur,ly),vsLY2:pct(cur,ly2),precise:true};
+}
+function cmpStats(D, per, a, b){
+  if(D.term) return cmpOne(D.term, per, a, b);
+  if(!D.agg) return null;
+  const L=D.list||COMB; const parts=L.map(t=>cmpOne(t.term,per,a,b)).filter(c=>c&&c.ly>0); if(parts.length!==L.length) return null;
+  /* combined: each topic indexed to its own same-period-last-year = 100, then averaged with equal weight */
+  const avg=k=>mean(parts.map(c=>c[k]/c.ly*100)); const cur=avg('cur'), prev=avg('prev'), ly2=avg('ly2');
+  return {cur,prev,ly:100,ly2,zeros:0,vsPrev:pct(cur,prev),vsLY:pct(cur,100),vsLY2:pct(cur,ly2),precise:true};
+}
+/* period stats for any daily series: last completed week, or month to date */
+/* MOM: same day numbers last month (1-25 Nov vs 1-25 Oct; a full month vs the whole previous month) */
+function momRange(D, y, m, ms){ const mtd = ms.b===D.last && new Date(D.x(D.last)+DAY).getUTCDate()!==1; const days=ms.b-ms.a+1;
+  const pmLen=new Date(Date.UTC(y,m,0)).getUTCDate(), pa=ms.a-pmLen, pb=pa+(mtd?Math.min(days,pmLen):pmLen)-1; return {pa,pb,mtd,prev: pa>=0 ? avgRange(D.ty,pa,pb) : NaN}; }
+function momOf(D, y, m, ms){ if(D.agg){ /* combined: each topic's MOM ratio, rebased like the YOY figures */
+    const r=(D.list||COMB).map(t=>{ const d=DD[t.term]; const s2=d&&monthStats(d,y,m,d.last); if(!s2) return null; const q=momRange(d,y,m,s2); return q.prev>0? s2.cur/q.prev : null; });
+    const ok=r.filter(x=>x!=null); const q=momRange(D,y,m,ms); return {...q, vs: ok.length===r.length ? (mean(ok)-1)*100 : pct(ms.cur,q.prev)}; }
+  const q=momRange(D,y,m,ms); return {...q, vs:pct(ms.cur,q.prev)}; }
+function curMonth(){ const d=new Date(REF.x(REF.last)); return {y:d.getUTCFullYear(), m:d.getUTCMonth()}; }
+function periodStats(D, per, s){
+  if(!D) return null;
+  if(per==='mtd'){ const {y,m}=curMonth(); const ms=monthStats(D,y,m,D.last); if(!ms) return null; const days=ms.b-ms.a+1;
+    const prev = ms.a-days>=0 ? avgRange(D.ty,ms.a-days,ms.a-1) : NaN; const zeros=D.ty.slice(ms.a,ms.b+1).concat(D.ly.slice(ms.a,ms.b+1)).filter(v=>v===0).length;
+    const base={cur:ms.cur, ly:ms.ly, ly2:ms.ly2, vsLY:ms.vsLY, vsLY2:ms.vsLY2, vsPrev:pct(ms.cur,prev), vsPrev4:NaN, zeros:zeros>days/3?2:0, a:ms.a, b:ms.b};
+    const c=cmpStats(D,'mtd',ms.a,ms.b); const mo=momOf(D,y,m,ms); const out=c? {...base, ...c, zeros:c.zeros>days/3?2:0} : base;
+    return {...out, vsPrev:mo.vs, pa:mo.pa, pb:mo.pb}; }
+  const a=s??LASTW; const st=weekStats(D, a); const c=cmpStats(D,'week',a,a+6); return {...st, ...(c||{}), a, b:a+6};
+}
+const tsignal = st => { if(!st||!isFinite(st.cur)||st.zeros>=2||!isFinite(st.vsLY)) return 'insufficient'; if(st.cur<3) return 'low'; return st.vsLY>=15?'above':st.vsLY<=-15?'below':'normal'; }; /* topics: low index values are still shown, flagged */
+const SIG = {low:'<span class="sig" title="Index under 3: whole-number rounding makes % changes jumpy, read with care">Low index</span>', above:'<span class="sig above">▲ Above last year</span>', below:'<span class="sig below">▼ Below last year</span>', normal:'<span class="sig">In line</span>', insufficient:'<span class="sig">Too sparse</span>'};
+/* queries: daily data when Google returns enough of it, otherwise the weekly (Sunday-Saturday) series for the same week */
+const slugQ = q => q.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const QW = q => groupSeries(G,'q_'+slugQ(q),q);
+function weeklyAt(S, mon, n=1){ if(!S) return null; const i=S.findIndex(p=>Math.abs(p.x-(mon-DAY))<13*3600e3); if(i<0||i+n-1>=S.length||S[i+n-1].partial||i<56) return null;
+  const v=a=>mean(S.slice(a,a+n).map(p=>p.y)); const cur=v(i), ly=v(i-52), ly2=i>=104?v(i-104):NaN, prev=v(i-n), prev4=mean(S.slice(i-4,i).map(p=>p.y));
+  const zeros=S.slice(i,i+n).concat(S.slice(i-52,i-52+n)).filter(p=>p.y===0).length;
+  return {cur, ly, ly2, vsLY:pct(cur,ly), vsLY2:pct(cur,ly2), vsPrev:pct(cur,prev), vsPrev4:pct(cur,prev4), zeros, weekly:true}; }
+function qStats(q, per, s){
+  const daily = aligned(q) ? periodStats(DD[q],per,s) : null; const ds = daily ? signal(daily) : 'insufficient';
+  if(ds!=='insufficient') return {st:daily, sig:ds, src:'daily'};
+  const S=QW(q); let w=null;
+  if(S){ if(per==='week') w=weeklyAt(S, REF.x(s??LASTW));
+    else { const [a,b]=mtdRange(); const mons=[]; for(let x=a;x<=b;x+=DAY) if(new Date(x).getUTCDay()===1 && x+6*DAY<=b) mons.push(x); if(mons.length) w=weeklyAt(S, mons[0], mons.length); } }
+  if(w && w.cur>=3 && w.zeros===0 && isFinite(w.vsLY)) return {st:w, sig: w.vsLY>=15?'above':w.vsLY<=-15?'below':'normal', src:'weekly'};
+  return {st:daily||w||{}, sig:'insufficient', src:'none'};
+}
+const WKPILL = '<span class="pill" title="Daily data for this query is too sparse, so this uses the Google Trends weekly series (Sunday-Saturday week, one day earlier than the Monday-Sunday week)">weekly</span>';
+const perLabel = per => { if(per==='mtd'){ const {y,m}=curMonth(); const full=new Date(REF.x(REF.last)+DAY).getUTCDate()===1; return `${fmtD(Date.UTC(y,m,1),{day:'numeric',month:'short'})} – ${fmtDY(REF.x(REF.last))} (${full?'full month: the new month starts once its first day is complete':'month to date'})`; } return weekText(REF.x(LASTW)); };
+const vsPrevLabel = per => per==='mtd' ? 'MOM' : 'WOW';
+
+/* brands on one scale (weekly, five years) */
+const BRAND_GIDS = Object.entries(CFG.groups||{}).filter(([gid,g])=>g.family==='brand'&&G[gid]).map(([gid])=>gid);
+const BRANDS = BRAND_GIDS.length ? stitchBrands(G, BRAND_GIDS, CFG.anchor||'bet365') : {};
+const BCOL = (()=>{ const c={}; let i=0; for(const b of OURS) c[b]=SER[[1,2,0][i++]%SER.length]; return c; })(); /* orange, green, blue for our brands */
+const bColor = (b,hi) => b===hi ? css('--s8') : (BCOL[b] || css('--comp'));
+const brandRow = (b, per) => { const st = aligned(b) ? periodStats(DD[b], per) : null; const s=BRANDS[b]; const y4 = s? yoy(s,4) : {now:NaN,chg:NaN};
+  return {b, label:BLABEL[b]||b, ours:OURS.includes(b), st, sig: st?signal(st):'insufficient', lvl:y4.now, lvlYoY:y4.chg, mom: s?momentum(s,13):NaN}; };
+
+/* ======================= 01 OVERVIEW ======================= */
+let OVERVIEW=null;
+function topicRows(per){ return TOPICS.filter(t=>aligned(t.term)).map(t=>{ const st=periodStats(DD[t.term],per); return {t:t.term, label:t.label, st, sig:tsignal(st)}; }); }
+function renderOverview(){
+  const per=segVal('ovPeriod'); if(!AGG||LASTW===undefined){ document.getElementById('ovTiles').innerHTML='<div class="card empty">No topic data yet. Run the refresh.</div>'; return; }
+  const A=periodStats(AGG,per);
+  const rows=topicRows(per), brows=BRANDLIST.map(b=>brandRow(b.term,per));
+  const ours=brows.filter(r=>r.ours&&r.st), oursYoY=mean(ours.filter(r=>r.sig!=='insufficient').map(r=>r.st.vsLY)), mktYoY=mean(brows.filter(r=>r.st&&r.sig!=='insufficient'&&!AMBIG.includes(r.b)).map(r=>r.st.vsLY));
+  const fixA = per==='week' ? popStats(REF.x(LASTW)) : popPeriod(...mtdRange()), fixL = per==='week' ? popStats(REF.x(LASTW)-YEAR) : popPeriod(...mtdRange().map(x=>x-YEAR));
+  const fixY = fixL.n? pct(fixA.tot,fixL.tot):NaN;
+  document.getElementById('ovLede').innerHTML = `${per==='mtd'?'Month to date':'Last completed week'}: <b>${esc(perLabel(per))}</b>. ${esc(VERTNAME)} search demand, Google Trends, UK, compared with the same weekdays last year. Use it as context for entries and player numbers: if both move the same way, the market is moving; if only entries move, look at the product or marketing.`;
+  const ok=rows.filter(r=>r.sig!=='insufficient'&&r.sig!=='low').sort((x,y)=>y.st.vsLY-x.st.vsLY);
+  document.getElementById('ovTiles').innerHTML=[
+    `<div class="card tile"><div class="lab">Combined Demand - ${HEADNAME} · ${per==='mtd'?'MOM':'WOW'}<i class="info" tabindex="0" data-tip="${COMB.length} headline topics (${esc(COMB.map(t=>t.label).join(', '))}) combined with equal weight (Google Trends topics, UK). Headline is week on week (month to date: MOM, the same day numbers last month, as on Monthly Analysis); YOY and 2YOY compare the same weekdays last year and two years ago.">i</i></div><div class="big ${cls(A.vsPrev)}">${sgnPlain(A.vsPrev)}</div><div class="sub">${per==='mtd'?`vs ${fmtD(REF.x(A.pa))} – ${fmtD(REF.x(A.pb))}`:'vs the week before'} · ${COMB.length} topics</div>
+      <div class="rows"><div><span>YOY</span>${chip(A.vsLY)}</div><div><span>2YOY</span>${chip(A.vsLY2)}</div></div></div>`,
+    VERT==='gaming' ? oursTile(rows,per) : `<div class="card tile"><div class="lab">Fixture popularity<i class="info" tabindex="0" data-tip="Strength of all football fixtures in the same period, across every competition in the feed (Event Demand has the method and the split by competition). Helps explain whether demand moved because of the fixtures.">i</i></div><div class="big ${cls(fixY)}">${sgnPlain(fixY)}</div><div class="sub">vs same period last year · ${fixA.n} football fixtures (last year ${fixL.n})</div>
+      <div class="rows"><div><span>Popularity score</span><span>${fixA.tot.toFixed(1)} <span class="muted">(LY ${fixL.tot.toFixed(1)})</span></span></div></div></div>`].join('');
+  /* chart: simple daily values. Last completed week = last 8 weeks with the week shaded; month to date = this month */
+  const s=AGG; const pts=k=>s[k].map((y,i)=>({x:s.x(i),y})).slice(0,s.last+1).filter(p=>isFinite(p.y));
+  const hl = per==='mtd' ? null : [REF.x(A.a),REF.x(A.b)+DAY]; /* month to date: the whole chart is the period, so no shading */
+  const xmin = per==='mtd' ? REF.x(A.a) : REF.x(Math.max(0,A.a-49)), xmax = REF.x(A.b);
+  const inR=d=>d.filter(p=>p.x>=xmin&&p.x<=xmax);
+  const wxOn = !!WX && document.getElementById('ovWx').checked;
+  const rain = wxOn ? [...WXMAP.entries()].filter(([x])=>x>=xmin&&x<=xmax).map(([x,w])=>({x,y:w.rain})) : [];
+  lineChart(document.getElementById('ovChart'),[
+    {label:'This year',data:inR(pts('ty')),borderColor:SER[0]},
+    {label:'Last year',data:inR(pts('ly')),borderColor:css('--comp'),borderDash:[5,4]},
+    ...(wxOn?[{type:'bar',label:'UK rainfall',unit:' mm',data:rain,yAxisID:'y2',backgroundColor:'rgba(27,175,122,.28)',borderWidth:0,barPercentage:1,categoryPercentage:.9,order:5}]:[])],{daily:true,hl,xmin,xmax,tension:0,y2:wxOn?'rain, mm':null});
+  document.getElementById('ovChartTitle').firstChild.textContent = per==='mtd' ? `Combined Demand - ${HEADNAME}, daily: ${fmtM(REF.x(A.a))} to date vs last year` : `Combined Demand - ${HEADNAME}, daily: last 8 weeks vs last year`;
+  legend('ovLegend',[['This year, daily',SER[0]],['Same weekdays last year',css('--comp')],...(per==='mtd'?[]:[['Selected week','rgba(235,104,52,.5)']]),...(JP.length?[['Jackpot win','#b8860b']]:[]),...(wxOn?[['UK rainfall (mm, right axis)','rgba(27,175,122,.6)']]:[])]);
+  document.getElementById('ovWxCtl').style.display = WX ? '' : 'none';
+  /* bullets */
+  const b=[];
+  b.push(`Combined demand (${HEADNAME}) is <b>${sgnPlain(A.vsPrev)}</b> ${vsPrevLabel(per)} and ${sgnPlain(A.vsLY)} against the same ${per==='mtd'?'days':'week'} last year.`);
+  const drv=wowDrivers(rows.filter(r=>COMB.some(t=>t.term===r.t)),A,per); if(drv) b.push(drv.html);
+  if(ok.length) b.push(`Strongest topic: <b>${esc(ok[0].label)}</b> ${sgnPlain(ok[0].st.vsLY)}. Weakest: <b>${esc(ok[ok.length-1].label)}</b> ${sgnPlain(ok[ok.length-1].st.vsLY)}.`);
+  if(isFinite(fixY)&&VERT!=='gaming') b.push(`Football fixture popularity scored ${fixA.tot.toFixed(1)} vs ${fixL.tot.toFixed(1)} last year (${sgnPlain(fixY)})${Math.abs(fixY)<10&&A.vsLY<-10?', so the fixture list does not explain the fall in search':fixY<=-10&&A.vsLY<0?', so a weaker fixture list explains part of the fall':fixY>=10&&A.vsLY<0?', so search fell despite a stronger fixture list':''}.`);
+  const gw = VERT!=='gaming' ? gameweekNote(per) : null; if(gw) b.push(gw.html);
+  const [pa0,pb0] = per==='week' ? [REF.x(A.a), REF.x(A.b)+DAY-1] : mtdRange(); const jps=jpIn(pa0,pb0);
+  if(jps.length) b.push(`Jackpot: ${jps.map(j=>`<b>${esc(jpLong(j))}</b>`).join('; ')}. Big wins usually lift searches for the game in the days after.`);
+  const wxs = wxOn ? weatherNote() : null; if(wxs) b.push(wxs);
+  const qs=queriesOf('__all').map(([q])=>({q,...qStats(q,per)})).filter(r=>r.sig!=='insufficient').sort((x,y)=>y.st.vsLY-x.st.vsLY);
+  if(false&&qs.length>1) b.push(`Queries: best <b>${esc(qs[0].q)}</b> ${sgnPlain(qs[0].st.vsLY)}, worst <b>${esc(qs[qs.length-1].q)}</b> ${sgnPlain(qs[qs.length-1].st.vsLY)} vs last year.`);
+  document.getElementById('ovBullets').innerHTML=b.map(x=>`<li>${x}</li>`).join('');
+  /* topic table: week-on-week, year-on-year, two-year-on-year */
+  const head=`<thead><tr><th>Topic</th><th class="num">${vsPrevLabel(per)}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
+  const grp=[{label:`${HEADNAME} (Combined)`,st:A,sig:signal({...A,cur:99}),all:1}];
+  for(const [k,n,l] of AGGLIST.filter(x=>x[0]!=='__all')){
+    if(l.length===1){ const r=rows.find(r=>r.t===l[0].term); if(r) grp.push({...r,label:`${n.replace(/ \(Combined\)$/,'')}: ${r.label}`,cat:1}); continue; } /* one-topic category: one row */
+    const st=periodStats(AGGS[k],per); grp.push({label:n,st,sig:signal({...st,cur:99}),cat:1}); grp.push(...rows.filter(r=>l.some(t=>t.term===r.t)).map(r=>({...r,label:'\u00a0\u00a0\u00a0'+r.label}))); }
+  const inGrp=new Set(AGGLIST.filter(x=>x[0]!=='__all').flatMap(x=>x[2].map(t=>t.term))); grp.push(...rows.filter(r=>!inGrp.has(r.t)));
+  document.getElementById('ovTopics').innerHTML=head+'<tbody>'+grp.map(r=>`<tr${r.all?' class="ours"':r.cat?' class="catrow"':''}><td>${r.cat?'<b>'+esc(r.label)+'</b>':esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
+  /* queries (paged) */
+  OVERVIEW={per,A,rows,brows,ours,mktYoY,oursYoY,fixA,fixL,fixY,qs,drv,gw,jps};
+}
+document.getElementById('ovWx').onchange=()=>route();
+/* Gaming view: our own games (topics marked "ours" in config.json) instead of the football fixture tile */
+function oursTile(rows, per){ const ours=rows.filter(r=>(TOPICS.find(t=>t.term===r.t)||{}).ours);
+  return `<div class="card tile"><div class="lab">${esc(PORT)}<i class="info" tabindex="0" data-tip="Search demand for our own games' names (marked ours in config.json), each against its own history. ${vsPrevLabel(per)}, then YOY.">i</i></div>
+    <div class="rows">${ours.map(r=>`<div><span>${esc(r.label)}${r.sig==='insufficient'?' <span class="muted">(too sparse)</span>':''}</span><span>${chip(r.st.vsPrev)} ${chip(r.st.vsLY)}</span></div>`).join('')||'<div class="muted">No data yet for our games.</div>'}</div>
+    <div class="sub" style="margin-top:6px">${vsPrevLabel(per)} · YOY</div></div>`; }
+
+/* ---------- Premier League gameweeks and FPL deadlines, from the fixture feed ----------
+   PL kick-offs are split into gameweeks (a new gameweek starts after a 48-hour gap or once ten matches are in);
+   the FPL deadline is 90 minutes before a gameweek's first kick-off, as on the FPL site. */
+const PLGW = (()=>{ const pl=MATCHES.filter(m=>m.code==='eng.1').sort((a,b)=>a.x-b.x); const out=[]; let cur=null;
+  for(const m of pl){ if(!cur || m.x-cur.last>48*3600e3 || cur.n>=10){ cur={first:m.x,last:m.x,n:0}; out.push(cur); } cur.last=m.x; cur.n++; }
+  return out.map(g=>({...g, deadline:g.first-90*60e3})); })();
+const fmtDL = x => new Date(x).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+function gameweekNote(per){
+  if(!PLGW.length) return null;
+  const [a,b] = per==='week' ? [REF.x(LASTW), REF.x(LASTW)+WEEK-1] : mtdRange(); const len=b-a+1;
+  const gin=(p,q)=>PLGW.filter(g=>g.first>=p&&g.first<=q), n=gs=>gs.reduce((t,g)=>t+g.n,0);
+  const cur=gin(a,b), prev=gin(a-len,b-len), next=PLGW.find(g=>g.deadline>NOW);
+  const parts=[];
+  if(per==='week'){
+    if(!cur.length) parts.push(prev.length?'no Premier League gameweek this week (no PL-based Super 6 round or FPL deadline), after one the week before':'no Premier League gameweek this week or the week before');
+    else { parts.push(`${cur.length>1?cur.length+' Premier League gameweeks':'a Premier League gameweek'} (${n(cur)} fixtures${n(cur)>10?', a double or midweek round':n(cur)<10?', a partial round':''}) against ${prev.length?n(prev)+' fixtures':'none'} the week before`);
+      parts.push(`FPL deadline${cur.length>1?'s':''} ${cur.map(g=>fmtDL(g.deadline)).join(' and ')}`); }
+  } else parts.push(`${cur.length} Premier League gameweek${cur.length===1?'':'s'} so far this month (${n(cur)} fixtures) against ${prev.length} in the same number of days before`);
+  if(next) parts.push(`next FPL deadline ${fmtDL(next.deadline)}`);
+  return {html:`<b>Gameweeks:</b> ${parts.join('; ')}.`, text:`Gameweeks: ${parts.join('; ')}.`};
+}
+/* ---------- weather (exploratory): do wet days move FTP search? ----------
+   Each day's combined index is divided by the average for the same weekday over the 120 days (FTP search has a
+   strong weekly rhythm), then wet days (six-city average rain of 4 mm or more) are compared with dry days (under 1 mm). */
+function weatherNote(){
+  if(!WX||!AGG) return null; const rel=[];
+  const byDow=[...Array(7)].map(()=>[]); for(let i=0;i<=AGG.last;i++) if(isFinite(AGG.ty[i])) byDow[new Date(AGG.x(i)).getUTCDay()].push(AGG.ty[i]);
+  const dm=byDow.map(mean);
+  for(let i=0;i<=AGG.last;i++){ const w=WXMAP.get(AGG.x(i)); const d=dm[new Date(AGG.x(i)).getUTCDay()]; if(w&&isFinite(AGG.ty[i])&&d>0) rel.push({r:AGG.ty[i]/d, rain:w.rain}); }
+  if(rel.length<30) return null;
+  const wet=rel.filter(o=>o.rain>=4), dry=rel.filter(o=>o.rain<1); if(wet.length<5||dry.length<5) return null;
+  const mr=mean(rel.map(o=>o.r)), mx=mean(rel.map(o=>o.rain)); let sxy=0,sxx=0,syy=0; for(const o of rel){ sxy+=(o.rain-mx)*(o.r-mr); sxx+=(o.rain-mx)**2; syy+=(o.r-mr)**2; }
+  const rr = sxy/Math.sqrt(sxx*syy); const diff=pct(mean(wet.map(o=>o.r)),mean(dry.map(o=>o.r)));
+  const str = Math.abs(rr)<0.1?'no real link':Math.abs(rr)<0.3?'a weak link':'a moderate link';
+  return `<b>Weather (exploratory):</b> over the last ${rel.length} days, wet days (${wet.length}) ran ${sgnPlain(diff)} against dry days (${dry.length}) for the same weekday; correlation ${rr.toFixed(2)}, ${str}. Correlation is not cause.`;
+}
+/* ---------- pagination for long query lists (10 per page) ---------- */
+const PAGE={}, PAGE_SIZE=10;
+function paged(id, headHtml, rowHtml, key){
+  const el=document.getElementById(id), pg=document.getElementById(id+'Pager');
+  if(!PAGE[id]||PAGE[id].key!==key) PAGE[id]={key,p:0};
+  const pages=Math.max(1,Math.ceil(rowHtml.length/PAGE_SIZE)); const cur=Math.min(PAGE[id].p,pages-1); PAGE[id].p=cur;
+  el.innerHTML=headHtml+'<tbody>'+rowHtml.slice(cur*PAGE_SIZE,(cur+1)*PAGE_SIZE).join('')+'</tbody>';
+  if(!pg) return;
+  if(pages<2){ pg.innerHTML=`<span class="muted">${rowHtml.length} quer${rowHtml.length===1?'y':'ies'}</span>`; return; }
+  pg.innerHTML=`<span class="muted">${cur*PAGE_SIZE+1}–${Math.min(rowHtml.length,(cur+1)*PAGE_SIZE)} of ${rowHtml.length}</span>`+
+    `<button type="button" data-p="${cur-1}" ${cur===0?'disabled':''}>‹ Prev</button>`+
+    [...Array(pages).keys()].map(i=>`<button type="button" data-p="${i}" aria-pressed="${i===cur}">${i+1}</button>`).join('')+
+    `<button type="button" data-p="${cur+1}" ${cur===pages-1?'disabled':''}>Next ›</button>`;
+  pg.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{ PAGE[id].p=+btn.dataset.p; paged(id, headHtml, rowHtml, key); });
+}
+function queryTable(id, list, per, grouped, s){
+  const head=`<thead><tr><th>Query</th><th class="num">${per==='mtd'?'MOM':'WOW'}</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead>`;
+  const rows=list.map(([q,tl])=>({q,tl,...qStats(q,per,s)}));
+  rows.sort((x,y)=>(x.sig==='insufficient')-(y.sig==='insufficient') || (y.st.vsLY||-1e9)-(x.st.vsLY||-1e9));
+  const na=r=>r.sig==='insufficient';
+  const html=rows.map(r=>`<tr><td>${esc(r.q)} ${na(r)?'':r.st.vsLY>0?'<span class="up">▲</span>':'<span class="down">▼</span>'}${r.src==='weekly'?' '+WKPILL:''}${grouped?`<br><span class="muted" style="font-size:11px">${esc(r.tl)}</span>`:''}</td><td class="num">${na(r)?'–':chip(r.st.vsPrev)}</td><td class="num">${na(r)?'–':chip(r.st.vsLY)}</td><td class="num">${na(r)?'–':chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`);
+  paged(id, head, html, [per,s,list.map(x=>x[0]).join('|')].join('#'));
+}
+function brandChart(el, years, hi, legendId){
+  const brands=BRANDLIST.map(b=>b.term).filter(b=>BRANDS[b]); if(!brands.length) return;
+  const last=Math.max(...brands.map(b=>BRANDS[b][BRANDS[b].length-1].x)); const from=last-years*52*WEEK;
+  const order=[...brands].sort((a,b)=>(OURS.includes(a)||a===hi)-(OURS.includes(b)||b===hi)); /* coloured lines drawn last, on top */
+  lineChart(el, order.map(b=>({label:BLABEL[b]||b, data:complete(BRANDS[b]).filter(p=>p.x>=from), borderColor:bColor(b,hi), borderWidth:(OURS.includes(b)||b===hi)?2.4:1.3})), {xmin:from, fixtures:false});
+  legend(legendId, brands.map(b=>[BLABEL[b]||b, bColor(b,hi), !(OURS.includes(b)||b===hi)]));
+}
+
+/* ======================= fixture popularity (weeks and months) ======================= */
+function popPeriod(a,b){ /* a,b inclusive ms */
+  const ms=matchesIn(a,b); const byComp={}; const nd=Math.round((b-a)/DAY)+1; const byDay=[...Array(nd)].map(()=>({})); let tot=0, wkend=0, mid=0;
+  for(const m of ms){ const d=Math.min(nd-1,Math.floor((m.x-a)/DAY)); const dow=(new Date(m.x).getUTCDay()+6)%7; tot+=m.pop||0; byComp[m.code]=byComp[m.code]||{n:0,s:0}; byComp[m.code].n++; byComp[m.code].s+=m.pop||0; byDay[d][m.code]=(byDay[d][m.code]||0)+(m.pop||0); if(dow>=4) wkend+=m.pop||0; else mid+=m.pop||0; }
+  return {a,b,n:ms.length,tot,wkend,mid,byComp,byDay,pl:(byComp['eng.1']||{n:0}).n,all:[...ms].sort((p,q)=>p.x-q.x),top:[...ms].sort((p,q)=>(q.pop||0)-(p.pop||0))};
+}
+const popStats = a => popPeriod(a, a+WEEK-1);
+/* What drove the move vs the previous week/period: the topics that moved most, tied to the fixtures played in their competitions */
+/* which competitions drive each FTP topic (Super 6, FPL and the elimination games are built on Premier League fixtures) */
+const TOPIC_COMPS = {super_6:['eng.1'], fpl:['eng.1'], fantasy_football:['eng.1'], sky_fantasy:['eng.1'], football_predictions:['eng.1','uefa.champions'], prediction_games:['eng.1'],
+  last_man_standing:['eng.1'], final_one_standing:['eng.1'], beat_the_drop:[], eliminator:[], football_quiz:[], premier_league:['eng.1'], champions_league:['uefa.champions'], world_cup:['fifa.world']};
+function wowDrivers(rows, A, per){
+  if(!A||!isFinite(A.vsPrev)) return null;
+  const [ca,cb] = per==='week' ? [REF.x(LASTW), REF.x(LASTW)+WEEK-1] : mtdRange(); const len=cb-ca+1;
+  const cur=popPeriod(ca,cb), prev=popPeriod(ca-len,cb-len), ly=popPeriod(ca-YEAR,cb-YEAR);
+  const n=(P,cs)=>cs.reduce((t,k)=>t+((P.byComp[k]||{}).n||0),0);
+  const up=A.vsPrev>=0, prevTxt=per==='week'?'the week before':'the period before';
+  const movers=rows.filter(r=>r.st&&isFinite(r.st.vsPrev)&&r.sig!=='insufficient'&&r.sig!=='low'&&(up?r.st.vsPrev>=20:r.st.vsPrev<=-20))
+    .sort((x,y)=>up?y.st.vsPrev-x.st.vsPrev:x.st.vsPrev-y.st.vsPrev).slice(0,3);
+  const idOf=r=>(TOPICS.find(t=>t.term===r.t)||{}).id;
+  const join=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'';
+  const lead=movers.slice(0,2), rest=movers.slice(2);
+  const comps=[...new Set(lead.flatMap(r=>TOPIC_COMPS[idOf(r)]||[]))];
+  const nm=cs=>join(cs.map(k=>LEAGUE[k]||k));
+  /* competitions that played this period but not the one before (a matchweek), or the other way round */
+  const started=comps.filter(k=>n(cur,[k])>0&&n(prev,[k])===0), stopped=comps.filter(k=>n(cur,[k])===0&&n(prev,[k])>0);
+  const intl=['uefa.nations','fifa.worldq.uefa','fifa.friendly'], wasBreak=n(prev,intl)>0&&n(cur,intl)===0&&n(prev,['eng.1'])===0, isBreak=n(cur,intl)>0&&n(prev,intl)===0&&n(cur,['eng.1'])===0; /* a break = internationals and no Premier League gameweek */
+  let why=[];
+  const football = VERT!=='gaming'; /* fixture reasons do not apply to gaming FTP */
+  if(!football) comps.length=0;
+  if(football&&started.length) why.push(`${nm(started)} ${started.length>1?'each ':''}played a ${started.includes('eng.1')?'gameweek':'matchweek'} (${join(started.map(k=>n(cur,[k])))} fixtures, none ${prevTxt})`);
+  if(football&&stopped.length) why.push(`${nm(stopped)} had no fixtures after ${n(prev,stopped)} ${prevTxt}`);
+  if(football&&wasBreak) why.push(`${prevTxt} was an international break`);
+  if(football&&isBreak) why.push(`this ${per==='week'?'week':'period'} included an international break`);
+  /* is the year-on-year comparison like for like for those competitions? */
+  const lyNote=[]; const same=comps.filter(k=>n(cur,[k])>0&&n(ly,[k])>0), lyOnly=comps.filter(k=>n(cur,[k])===0&&n(ly,[k])>0), nowOnly=comps.filter(k=>n(cur,[k])>0&&n(ly,[k])===0);
+  if(started.length&&same.length) lyNote.push(`The same ${per==='week'?'week':'days'} last year also had ${nm(same)} fixtures, so YOY is like for like`);
+  if(nowOnly.length) lyNote.push(`${nm(nowOnly)} had no fixtures in the same ${per==='week'?'week':'days'} last year, which flatters YOY`);
+  if(lyOnly.length) lyNote.push(`${nm(lyOnly)} played in the same ${per==='week'?'week':'days'} last year but not now, which drags YOY`);
+  if(!lead.length&&!why.length) return null;
+  const leadTxt=lead.length?`, led by ${join(lead.map(r=>`<b>${esc(r.label)}</b> ${sgnPlain(r.st.vsPrev)}`))}`:'';
+  const restTxt=rest.length?` ${join(rest.map(r=>`${esc(r.label)} ${sgnPlain(r.st.vsPrev)}`))} also ${up?'rose':'fell'}.`:'';
+  const whyTxt=why.length?` Why: ${join(why)}.`:'';
+  return {html:`<b>What drove it:</b> ${sgnPlain(A.vsPrev)} ${vsPrevLabel(per)}${leadTxt}.${whyTxt}${restTxt}${lyNote.length?' '+lyNote.join('. ')+'.':''}`};
+}
+const monthRange = (y,m) => [Date.UTC(y,m,1), Date.UTC(y,m+1,1)-1];
+function mtdRange(){ const {y,m}=curMonth(); return [Date.UTC(y,m,1), REF.x(REF.last)+DAY-1]; }
+const popPill = m => `<b style="margin-left:auto;padding-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums">${(m.pop||0).toFixed(2)}</b>`;
+const mline = m => `<li><span class="d">${fmtD(m.x,{weekday:'short',day:'numeric',month:'short'})}</span><span class="n">${esc(m.home)} ${m.score?'<b>'+esc(m.score)+'</b>':'v'} ${esc(m.away)}${AD(m)}<br><span class="muted" style="font-size:11px">${esc(LEAGUE[m.code]||m.code)}${(m.why||[]).length?' · '+esc(m.why.join(' · ')):''}</span></span>${popPill(m)}</li>`;
+const popList = list => list.length? '<ul class="evlist m">'+list.map(mline).join('')+'</ul>' : '<p class="note">No fixtures in the feed for this period.</p>';
+function fullFixtures(list){ if(!list.length) return '<p class="note">No fixtures in the feed for this week.</p>'; let out='', day='';
+  for(const m of list){ const d=new Date(m.x).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'Europe/London'}); if(d!==day){ if(day) out+='</ul>'; out+=`<p class="note" style="margin:10px 0 2px"><b>${esc(d)}</b></p><ul class="evlist m">`; day=d; }
+    out+=`<li><span class="d">${new Date(m.x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})}</span><span class="n">${esc(m.home)} ${m.score?'<b>'+esc(m.score)+'</b>':'v'} ${esc(m.away)}${AD(m)}</span><span class="muted">${esc(LEAGUE[m.code]||m.code)}</span>${popPill(m)}</li>`; }
+  return out+'</ul>'; }
+const SEASON_WEEKS=(()=>{ if(!MATCHES.length) return []; let w=Date.UTC(new Date(NOW).getUTCFullYear(),new Date(NOW).getUTCMonth(),new Date(NOW).getUTCDate()); while(new Date(w).getUTCDay()!==1) w-=DAY; const out=[]; for(let k=-17;k<=8;k++) out.push(w+k*WEEK); return out.filter(a=>matchesIn(a,a+WEEK-1).length||matchesIn(a-YEAR,a-YEAR+WEEK-1).length); })();
+const SEASON_MONTHS=(()=>{ const out=[]; const d=new Date(NOW); for(let k=-4;k<=2;k++){ const x=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1); const [a,b]=monthRange(new Date(x).getUTCFullYear(),new Date(x).getUTCMonth()); if(matchesIn(a,b).length) out.push(x); } return out; })();
+
+/* Google Trends "compare time periods" style chart: the period, the period before and the same weekdays last year.
+   Uses the exact Google compare pull when it covers this period (single topics), else the 120-day daily series. */
+function compareChart(el, legId, term, D, a, b, per){
+  const TCOL=[SER[0],'#e34948','#eda100'];
+  const old=Chart.getChart(el); if(old) old.destroy();
+  const rng=x=>{ const [p,q]=x.split(' '); return [Date.parse(p+'T00:00:00Z'),Date.parse(q+'T00:00:00Z')]; };
+  const rlab=x=>{ const [p,q]=rng(x); return `${fmtD(p)} – ${fmtDY(q)}`; };
+  const names=per==='mtd'?['Month to date','Period before','Same days last year']:['Selected week','Previous week','Same week last year'];
+  const c=isAgg(term)?null:(CMP[per]||{})[term]; let sets, labels, rl;
+  if(c&&c.v&&c.ranges&&c.ranges[0]===`${isoD(REF.x(a))} ${isoD(REF.x(b))}`){
+    sets=[c.v[0],c.v[1],c.v[2]]; rl=c.ranges.slice(0,3).map(rlab); const s0=rng(c.ranges[0])[0];
+    labels=c.v[0].map((_,k)=>fmtD(s0+k*DAY,{weekday:'short',day:'numeric',month:'short'}));
+  } else {
+    const len=b-a+1, r1=x=>Math.round(x*10)/10; sets=[D.ty.slice(a,b+1), D.ty.slice(Math.max(0,a-len),a), D.ly.slice(a,b+1)].map(x=>x.map(r1));
+    labels=sets[0].map((_,k)=>fmtD(REF.x(a+k),{weekday:'short',day:'numeric',month:'short'}));
+    rl=[[REF.x(a),REF.x(b)],[REF.x(a)-len*DAY,REF.x(a)-DAY],[REF.x(a)-YEAR,REF.x(b)-YEAR]].map(([p,q])=>`${fmtD(p)} – ${fmtDY(q)}`); }
+  new Chart(el,{type:'line',data:{labels,datasets:sets.map((d,k)=>({label:names[k],data:d,borderColor:TCOL[k],backgroundColor:TCOL[k],borderWidth:k?1.8:2.4,pointRadius:per==='mtd'?0:2.5,tension:0}))},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+      scales:{x:{grid:{display:false},border:{color:css('--axis')},ticks:{maxTicksLimit:per==='mtd'?8:7,maxRotation:0}},y:{beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{maxTicksLimit:6}}},
+      plugins:{legend:{display:false},fixtures:{show:false},tooltip:{...tip(),callbacks:{title:it=>`Day ${it[0].dataIndex+1}`,label:it=>` ${names[it.datasetIndex]}: ${it.parsed.y}`}}}}});
+  legend(legId,names.map((n,k)=>[`${n} · ${rl[k]}`,TCOL[k]]));
+}
+
+/* ======================= 02 WEEKLY ======================= */
+const wkWeek=document.getElementById('wkWeek'), wkTopic=document.getElementById('wkTopic');
+wkWeek.innerHTML=[...WEEKS].reverse().map(s=>`<option value="${s}">${weekText(REF.x(s))}</option>`).join('');
+wkTopic.innerHTML=topicOpts(true);
+[wkWeek,wkTopic].forEach(e=>e.onchange=()=>route());
+function renderWeekly(){
+  if(!WEEKS.length) return;
+  const s=+wkWeek.value, term=wkTopic.value, D=DOF(term), a=REF.x(s); const st=periodStats(D,'week',s); const sig=isAgg(term)?'normal':tsignal(st);
+  const name=aggName(term);
+  const fc=popStats(a), fl=popStats(a-YEAR), fp=popStats(a-WEEK);
+  document.getElementById('wkTiles').innerHTML=[
+    `<div class="card tile"><div class="lab">${esc(name)} · WOW</div><div class="big ${cls(st.vsPrev)}">${sgnPlain(st.vsPrev)}</div><div class="sub">${esc(weekText(a))} vs the week before</div></div>`,
+    `<div class="card tile"><div class="lab">YOY</div><div class="big ${cls(st.vsLY)}">${sgnPlain(st.vsLY)}</div><div class="sub">vs same week last year ${sig==='insufficient'?'(too sparse)':''}</div></div>`,
+    `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(st.vsLY2)}">${sgnPlain(st.vsLY2)}</div><div class="sub">same weekdays, 728 days earlier</div></div>`,
+    `<div class="card tile"><div class="lab">Fixture popularity</div><div class="big ${cls(pct(fc.tot,fl.tot))}">${fl.n?sgnPlain(pct(fc.tot,fl.tot)):'n/a'}</div><div class="sub">score ${fc.tot.toFixed(1)} vs ${fl.tot.toFixed(1)} last year · ${fc.n} fixtures</div><div class="rows"><div><span>vs previous week</span>${chip(pct(fc.tot,fp.tot))}</div></div></div>`].join('');
+  compareChart(document.getElementById('wkDay'),'wkDayLegend',term,D,s,s+6,'week');
+  document.getElementById('wkDayTitle').firstChild.textContent=`${name}: last week vs previous week vs same week last year`;
+  queryTable('wkTerms', queriesOf(term),'week',isAgg(term),s);
+  const pts=k=>D[k].map((y,i)=>({x:D.x(i),y})).slice(0,D.last+1).filter(p=>isFinite(p.y));
+  lineChart(document.getElementById('wkLong'),[{label:'This year',data:pts('ty'),borderColor:SER[0]},{label:'Last year',data:pts('ly'),borderColor:css('--comp'),borderDash:[5,4]}],{daily:true,hl:[a,a+WEEK],tension:0});
+  document.getElementById('wkLongTitle').firstChild.textContent=`${name}: last 120 days, daily`;
+  legend('wkLongLegend',[['This year, daily',SER[0]],['Same weekdays last year',css('--comp')],['Selected week','rgba(235,104,52,.5)']]);
+  document.getElementById('wkFix').innerHTML=`<p class="note">Score <b>${fc.tot.toFixed(1)}</b> · vs previous week ${chip(pct(fc.tot,fp.tot))} · vs same week last year ${fl.n?chip(pct(fc.tot,fl.tot)):'–'}</p><p class="note">${fc.n} fixtures: ${Object.keys(LEAGUE).filter(k=>fc.byComp[k]).map(k=>`${esc(LEAGUE[k])} ${fc.byComp[k].n}`).join(' · ')||'none'}</p>${popList(fc.top.slice(0,8))}`;
+  document.getElementById('wkFixAll').innerHTML=fullFixtures(fc.all);
+}
+
+/* ======================= 03 MONTHLY ======================= */
+const moTopic=document.getElementById('moTopic'), moMonth=document.getElementById('moMonth');
+moTopic.innerHTML=topicOpts(true);
+const MONTHS = (()=>{ if(!REF) return []; const out=[]; for(let i=0;i<=REF.last;i++){ const d=new Date(REF.x(i)); if(d.getUTCDate()===1) out.push([d.getUTCFullYear(),d.getUTCMonth()]); } return out.reverse(); })();
+moMonth.innerHTML=MONTHS.map(([y,m],i)=>`<option value="${y}-${m}">${fmtM(Date.UTC(y,m,1))}${i===0&&monthStats(REF,y,m).b===REF.last&&new Date(REF.x(REF.last)+DAY).getUTCDate()!==1?' (month to date)':''}</option>`).join('');
+[moTopic,moMonth].forEach(e=>e.onchange=()=>route());
+function topicWeekly(term){ if(isAgg(term)){ const ss=(listOf(term)||[]).map(t=>groupSeries(G,'topic_'+t.id,t.term)).filter(Boolean); if(!ss.length) return null;
+    const base=ss.map(s=>mean(complete(s).slice(-104).map(p=>p.y))); return ss[0].map((p,k)=>({x:p.x,partial:p.partial,y:mean(ss.map((s,j)=>s[k]?s[k].y/base[j]*100:NaN))})); }
+  const t=TOPICS.find(x=>x.term===term); return t? groupSeries(G,'topic_'+t.id,t.term) : null; }
+function renderMonthly(){
+  if(!MONTHS.length) return;
+  const term=moTopic.value, D=DOF(term), [y,m]=moMonth.value.split('-').map(Number); const ms=monthStats(D,y,m,D.last); const name=aggName(term);
+  const cm=curMonth(), isCur = ms && y===cm.y && m===cm.m;
+  /* the current (or just finished) month uses exactly the same figures as Overview > Month to date */
+  const P = isCur ? periodStats(D,'mtd') : null;
+  const mo = ms ? momOf(D,y,m,ms) : {}; const mtd=mo.mtd, pa=mo.pa, pb=mo.pb, prev=mo.prev;
+  const vLY = P? P.vsLY : ms&&ms.vsLY, vLY2 = P? P.vsLY2 : ms&&ms.vsLY2, vMOM = P? P.vsPrev : mo.vs;
+  const W=topicWeekly(term); const mon=W?monthlyAvg(W):[];
+  const thisM=mon.find(r=>r.y===y&&r.m===m), lyM=mon.find(r=>r.y===y-1&&r.m===m);
+  document.getElementById('moTiles').innerHTML=ms?[
+    `<div class="card tile"><div class="lab">${esc(name)} · ${fmtM(Date.UTC(y,m,1))}${mtd?' to date':''}</div><div class="big ${cls(vLY)}">${sgnPlain(vLY)}</div><div class="sub">YOY vs same days last year (${fmtD(D.x(ms.a))} – ${fmtD(D.x(ms.b))})</div></div>`,
+    `<div class="card tile"><div class="lab">2YOY</div><div class="big ${cls(vLY2)}">${sgnPlain(vLY2)}</div><div class="sub">same weekdays</div></div>`,
+    `<div class="card tile"><div class="lab">MOM</div><div class="big ${cls(vMOM)}">${isFinite(prev)?sgnPlain(vMOM):'n/a'}</div><div class="sub">${isFinite(prev)?`vs ${fmtD(D.x(pa))} – ${fmtD(D.x(pb))}`:'previous month not in daily data'}</div></div>`].join(''):'<div class="card empty">Month not covered by daily data.</div>';
+  const last24=mon.slice(-25);
+  barChart(document.getElementById('moLong'), last24.map(r=>fmtD(Date.UTC(r.y,r.m,1),{month:'short',year:'2-digit'})+(r.partial?' (MTD)':'')), [
+    {label:'Monthly average',data:last24.map(r=>r.v),backgroundColor:last24.map(r=>r.partial?css('--s2'):(r.y===y&&r.m===m?css('--s1'):'rgba(42,120,214,.55)')),borderRadius:3}]);
+  legend('moLongLegend',[['Monthly average',SER[0]],['Month to date (completed weeks)',css('--s2')]]);
+  document.getElementById('moLongTitle').firstChild.textContent=`${name}: monthly average, last 24 months`;
+  document.getElementById('moQueries').innerHTML=moQueryTable(queriesOf(term), y, m, isAgg(term));
+  if(ms){ const pts=k=>[...Array(ms.b-ms.a+1).keys()].map(i=>({x:D.x(ms.a+i),y:D[k][ms.a+i]}));
+    lineChart(document.getElementById('moDaily'),[{label:'This year',data:pts('ty'),borderColor:SER[0]},{label:'Last year',data:pts('ly'),borderColor:css('--comp'),borderDash:[5,4]},{label:'Two years ago',data:pts('ly2'),borderColor:css('--s4'),borderDash:[2,3],borderWidth:1.5}],{daily:true});
+    legend('moDailyLegend',[['This year',SER[0]],['Same weekdays last year',css('--comp')],['Two years ago',css('--s4')]]);
+    document.getElementById('moDailyTitle').firstChild.textContent=`${name}: ${fmtM(Date.UTC(y,m,1))}${mtd?' to date':''}, daily`; }
+}
+function monthlyAvg(W){ const by={}; for(const p of W){ const d=new Date(p.x+3*DAY); const k=d.getUTCFullYear()*12+d.getUTCMonth(); (by[k]=by[k]||{y:d.getUTCFullYear(),m:d.getUTCMonth(),vals:[],partial:false}); if(p.partial) by[k].partial=true; else by[k].vals.push(p.y); }
+  const ks=Object.keys(by).map(Number).sort((a,b)=>a-b); const lastK=ks[ks.length-1]; const nowK=new Date(NOW).getUTCFullYear()*12+new Date(NOW).getUTCMonth();
+  return ks.map(k=>({y:by[k].y,m:by[k].m,v:mean(by[k].vals),partial:k===nowK||(k===lastK&&by[k].partial)})).filter(r=>isFinite(r.v)); }
+function moQueryTable(list,y,m,grouped){
+  const rows=list.map(([q,tl])=>{ const ms=aligned(q)?monthStats(DD[q],y,m,DD[q].last):null; let st=ms, src='daily';
+    let sig=!ms||ms.zeroShare>0.25||ms.cur<3?'insufficient':(ms.vsLY>=15?'above':ms.vsLY<=-15?'below':'normal');
+    if(sig==='insufficient'){ const S=QW(q); const mons=[]; const [a,b]=monthRange(y,m); for(let x=a;x<=Math.min(b,REF.x(REF.last));x+=DAY) if(new Date(x).getUTCDay()===1 && x+6*DAY<=Math.min(b,REF.x(REF.last))) mons.push(x);
+      const w=mons.length?weeklyAt(S,mons[0],mons.length):null; if(w&&w.cur>=3&&w.zeros===0&&isFinite(w.vsLY)){ st=w; src='weekly'; sig=w.vsLY>=15?'above':w.vsLY<=-15?'below':'normal'; } }
+    return {q,tl,st,sig,src}; });
+  rows.sort((x,y)=>(x.sig==='insufficient')-(y.sig==='insufficient')||((y.st||{}).vsLY||-1e9)-((x.st||{}).vsLY||-1e9));
+  return `<thead><tr><th>Query</th><th class="num">YOY</th><th class="num">2YOY</th><th>Signal</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${esc(r.q)}${r.src==='weekly'?' '+WKPILL:''}${grouped?`<br><span class="muted" style="font-size:11px">${esc(r.tl)}</span>`:''}</td><td class="num">${r.sig==='insufficient'?'–':chip(r.st.vsLY)}</td><td class="num">${r.sig==='insufficient'?'–':chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
+}
+
+/* ======================= 04 EVENT DEMAND ======================= */
+const evWeek=document.getElementById('evWeek'), evMonth=document.getElementById('evMonth');
+const EV_DEFAULT = (LASTW!==undefined && SEASON_WEEKS.includes(REF.x(LASTW))) ? REF.x(LASTW) : SEASON_WEEKS.filter(a=>a+WEEK<=NOW).pop();
+evWeek.innerHTML=[...SEASON_WEEKS].reverse().map(a=>`<option value="${a}" ${a===EV_DEFAULT?'selected':''}>${weekText(a)}${a>NOW?' (upcoming)':a+WEEK>NOW?' (this week)':''}</option>`).join('');
+const curMx=Date.UTC(new Date(NOW).getUTCFullYear(),new Date(NOW).getUTCMonth(),1);
+evMonth.innerHTML=[...SEASON_MONTHS].reverse().map(x=>`<option value="${x}" ${x===curMx?'selected':''}>${fmtM(x)}${x===curMx?' (this month)':x>NOW?' (upcoming)':''}</option>`).join('');
+[evWeek,evMonth].forEach(e=>e.onchange=()=>route());
+function renderEvent(){
+  const view=segVal('evView'); document.getElementById('evWeekCtl').style.display=view==='week'?'':'none'; document.getElementById('evMonthCtl').style.display=view==='month'?'':'none';
+  let c,p,l,title,prevLab,lyLab,dayLabels;
+  if(view==='week'){ const a=+evWeek.value; if(!a) return; c=popStats(a); p=popStats(a-WEEK); l=popStats(a-YEAR); title=weekText(a); prevLab='previous week'; lyLab=`same week last year (${fmtD(a-YEAR)} – ${fmtDY(a-YEAR+6*DAY)})`;
+    dayLabels=[...Array(7).keys()].map(k=>fmtD(a+k*DAY,{weekday:'short',day:'numeric',month:'short'})); }
+  else { const x=+evMonth.value; if(!x) return; const d=new Date(x), y=d.getUTCFullYear(), m=d.getUTCMonth(); c=popPeriod(...monthRange(y,m)); p=popPeriod(...monthRange(m?y:y-1,m?m-1:11)); l=popPeriod(...monthRange(y-1,m)); title=fmtM(x); prevLab=fmtM(Date.UTC(y,m-1,1)); lyLab=fmtM(Date.UTC(y-1,m,1));
+    dayLabels=[...Array(c.byDay.length).keys()].map(k=>fmtD(c.a+k*DAY,{day:'numeric',month:'short'})); }
+  const PV = view==='week'?'WOW':'MOM', PVlong = view==='week'?'vs the previous week':'vs the previous month';
+  const g=(s,k)=>s.byComp[k]||{n:0,s:0}; const PL='eng.1';
+  const tip=t=>`<i class="info" tabindex="0" data-tip="${t}">i</i>`;
+  const tile=(lab,info,big,sub,rows)=>`<div class="card tile"><div class="lab">${lab}${tip(info)}</div><div class="big">${big}</div><div class="sub">${sub}</div><div class="rows">${rows.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('')}</div></div>`;
+  const chg=(cur,prev,fmt)=>`${chip(pct(cur,prev))} <span class="muted">(${fmt(prev)})</span>`;
+  const f1=x=>x.toFixed(1), f0=x=>String(x);
+  document.getElementById('evTiles').innerHTML=[
+    tile(`Popularity score · all competitions`, `Sum of every fixture's popularity score in ${esc(title)} (a judgement-based guide to expected UK interest, not an audience). ${PV} compares with ${esc(prevLab)}; YOY with ${esc(lyLab)}. Bracketed figures are the comparison period's score.`,
+      f1(c.tot), `${esc(title)} · score, not a count`, [[`${PV}`, chg(c.tot,p.tot,f1)], [`YOY`, l.n?chg(c.tot,l.tot,f1):'n/a']]),
+    tile(`Number of fixtures · all competitions`, `How many matches were played or scheduled in ${esc(title)}, across every competition in the feed. ${PV} compares with ${esc(prevLab)}; YOY with ${esc(lyLab)}. Bracketed figures are the comparison period's count.`,
+      f0(c.n), `${esc(title)} · matches`, [[`${PV}`, chg(c.n,p.n,f0)], [`YOY`, l.n?chg(c.n,l.n,f0):'n/a']]),
+    tile(`Popularity score · Premier League`, `Premier League fixtures only, because Super 6, FPL and most football FTP games are built on Premier League gameweeks. Same scoring as the all-competitions score. Bracketed figures are the comparison period's score.`,
+      f1(g(c,PL).s), `${esc(title)} · score`, [[`${PV}`, chg(g(c,PL).s,g(p,PL).s,f1)], [`YOY`, chg(g(c,PL).s,g(l,PL).s,f1)]]),
+    tile(`Number of fixtures · Premier League`, `Premier League matches in ${esc(title)}. Bracketed figures are the comparison period's count.`,
+      f0(g(c,PL).n), `${esc(title)} · matches`, [[`${PV}`, chg(g(c,PL).n,g(p,PL).n,f0)], [`YOY`, chg(g(c,PL).n,g(l,PL).n,f0)]]),
+    tile(`Big-club clashes`, `Matches between two top-tier clubs (see How the fixture score works). A count of matches.`,
+      f0(c.all.filter(m=>(m.why||[]).includes('Big-club clash')).length), `${esc(title)} · matches`, [[`${PV}`, f0(p.all.filter(m=>(m.why||[]).includes('Big-club clash')).length)], [`YOY (same period last year)`, f0(l.all.filter(m=>(m.why||[]).includes('Big-club clash')).length)]])].join('');
+  /* in-stadium FTP advertising */
+  const adOf=s=>{ const l=s.all.filter(m=>m.ad); return {n:l.length, s:l.reduce((t,m)=>t+(m.pop||0),0)}; };
+  const ac=adOf(c), ap=adOf(p), al=adOf(l);
+  document.getElementById('evAdTiles').innerHTML = HAS_ADS ? [
+    tile(`<span class="adstar">★</span> Fixtures with FTP ads`, `Matches in ${esc(title)} with in-stadium Free-to-Play advertising (from data/ftp_ads.json). A count of matches.`, f0(ac.n), `${esc(title)} · matches`, [[PV, chg(ac.n,ap.n,f0)], ['YOY', al.n?chg(ac.n,al.n,f0):'n/a']]),
+    tile(`<span class="adstar">★</span> Popularity of FTP-ad fixtures`, `Sum of the popularity scores of the matches with in-stadium FTP advertising: how much UK attention those boards were in front of.`, f1(ac.s), `${esc(title)} · score`, [[PV, chg(ac.s,ap.s,f1)], ['YOY', al.s?chg(ac.s,al.s,f1):'n/a']]),
+    tile(`<span class="adstar">★</span> Share of fixture popularity`, `FTP-ad fixtures' popularity as a share of all fixtures' popularity in the period.`, c.tot?(ac.s/c.tot*100).toFixed(0)+'%':'–', `${esc(title)}`, [[`${esc(prevLab)}`, p.tot?(ap.s/p.tot*100).toFixed(0)+'%':'–'], ['Last year', l.tot?(al.s/l.tot*100).toFixed(0)+'%':'–']])].join('')
+    : `<div class="card note" style="grid-column:1/-1"><b><span class="adstar">★</span> In-stadium FTP advertising:</b> no matches listed yet. Add clubs (every home match counts) or single matches to <code>data/ftp_ads.json</code> and the next refresh stars them here and on Weekly Analysis.</div>`;
+  const codes=Object.keys(LEAGUE).filter(k=>c.byComp[k]);
+  barChart(document.getElementById('evDay'), dayLabels, codes.map(k=>({label:LEAGUE[k],data:c.byDay.map(d=>d[k]||0),backgroundColor:LCOL[k],stack:'s'})),{stacked:true});
+  legend('evDayLegend', codes.map(k=>[LEAGUE[k],LCOL[k]]));
+  document.getElementById('evDayTitle').firstChild.textContent=`Popularity score by day and competition · ${title}`;
+  const allCodes=Object.keys(LEAGUE).filter(k=>c.byComp[k]||p.byComp[k]||l.byComp[k]).sort((x,y)=>(y===PL)-(x===PL)||g(c,y).s-g(c,x).s);
+  const th=(t,i)=>`<th class="num">${t}${i?tip(i):''}</th>`;
+  const row=(lab,cs,ps,ls,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${lab}</td><td class="num"><b>${cs.n}</b></td><td class="num">${ps.n}</td><td class="num">${ls.n}</td><td class="num">${chip(pct(cs.n,ps.n))}</td><td class="num">${ls.n?chip(pct(cs.n,ls.n)):'–'}</td><td class="num" style="border-left:1px solid var(--ring)"><b>${cs.s.toFixed(1)}</b></td><td class="num">${ps.s.toFixed(1)}</td><td class="num">${ls.s.toFixed(1)}</td><td class="num">${chip(pct(cs.s,ps.s))}</td><td class="num">${ls.s?chip(pct(cs.s,ls.s)):'–'}</td></tr>`;
+  document.getElementById('evComp').innerHTML=`<thead><tr><th></th><th class="num" colspan="5" style="text-align:center">Number of fixtures${tip('A count of matches per competition.')}</th><th class="num" colspan="5" style="text-align:center;border-left:1px solid var(--ring)">Popularity score${tip('Sum of match popularity scores per competition (judgement-based guide to expected UK interest).')}</th></tr>
+    <tr><th>Competition</th>${th('This period',esc(title))}${th('Previous',esc(prevLab))}${th('Last year',esc(lyLab))}${th(PV,PVlong)}${th('YOY','vs the same period last year')}${th('This period',esc(title)).replace('<th class="num">','<th class="num" style="border-left:1px solid var(--ring)">')}${th('Previous',esc(prevLab))}${th('Last year',esc(lyLab))}${th(PV,PVlong)}${th('YOY','vs the same period last year')}</tr></thead><tbody>`+
+    allCodes.map(k=>row(`<span class="dot" style="background:${LCOL[k]}"></span>${esc(LEAGUE[k])}`, g(c,k), g(p,k), g(l,k), k===PL?'ours':'')).join('')+
+    row('<b>All competitions</b>', {n:c.n,s:c.tot}, {n:p.n,s:p.tot}, {n:l.n,s:l.tot}, 'ours')+'</tbody>';
+  const r3=(lab,f,b)=>`<tr${b?' class="ours"':''}><td>${lab}</td><td class="num">${f(c)}</td><td class="num">${f(p)}</td><td class="num">${f(l)}</td></tr>`;
+  document.getElementById('evSplit').innerHTML=`<thead><tr><th>Popularity score</th><th class="num">This period${tip(esc(title))}</th><th class="num">Previous${tip(esc(prevLab))}</th><th class="num">Last year${tip(esc(lyLab))}</th></tr></thead><tbody>`+r3('Midweek (Mon–Thu)',s=>s.mid.toFixed(1))+r3('Weekend (Fri–Sun)',s=>s.wkend.toFixed(1))+r3('Total',s=>s.tot.toFixed(1),1)+'</tbody>';
+  if(view==='week'){ const sel=SEASON_WEEKS.indexOf(+evWeek.value);
+    barChart(document.getElementById('evTrend'), SEASON_WEEKS.map(x=>fmtD(x)), [{label:'This season',data:SEASON_WEEKS.map(x=>popStats(x).tot),backgroundColor:SEASON_WEEKS.map((x,i)=>i===sel?css('--s2'):SER[0]),borderRadius:3},{label:'Same week last season',data:SEASON_WEEKS.map(x=>popStats(x-YEAR).tot),backgroundColor:css('--comp'),borderRadius:3}]);
+    legend('evTrendLegend',[['This season (weeks commencing)',SER[0]],['Selected week',css('--s2')],['Same week last season',css('--comp')]]);
+    document.getElementById('evTrendTitle').firstChild.textContent='Weekly score: this season vs last season'; }
+  else { const sel=SEASON_MONTHS.indexOf(+evMonth.value); const ym=x=>{const d=new Date(x); return [d.getUTCFullYear(),d.getUTCMonth()];};
+    barChart(document.getElementById('evTrend'), SEASON_MONTHS.map(fmtM), [{label:'This season',data:SEASON_MONTHS.map(x=>popPeriod(...monthRange(...ym(x))).tot),backgroundColor:SEASON_MONTHS.map((x,i)=>i===sel?css('--s2'):SER[0]),borderRadius:3},{label:'Same month last season',data:SEASON_MONTHS.map(x=>{const [y,m]=ym(x); return popPeriod(...monthRange(y-1,m)).tot;}),backgroundColor:css('--comp'),borderRadius:3}]);
+    legend('evTrendLegend',[['This season',SER[0]],['Selected month',css('--s2')],['Same month last season',css('--comp')]]);
+    document.getElementById('evTrendTitle').firstChild.textContent='Monthly score: this season vs last season'; }
+  document.getElementById('evTopTitle').firstChild.textContent=`Most popular fixtures · ${title}`;
+  document.getElementById('evTop').innerHTML=popList(c.top.slice(0,view==='week'?10:15));
+  document.getElementById('evTopLY').innerHTML=popList(l.top.slice(0,5));
+  const oth=eventsAt(c.a,c.b).filter(e=>!(e.type==='football'&&/premier league|champions league matchday|europa/i.test(e.name)));
+  document.getElementById('evOther').innerHTML=oth.length?'<ul class="evlist">'+oth.map(e=>`<li><span class="d">${fmtD(Date.parse(e.start))}${e.end&&e.end!==e.start?' – '+fmtD(Date.parse(e.end)):''}</span><span class="n">${esc(e.name)}${e.approx?' <span class="pill">approx.</span>':''}</span><span class="muted">${esc(e.type)}</span></li>`).join('')+'</ul>':'<p class="note">Nothing else listed.</p>';
+  if(FP){ const tiers=Object.entries(FP.club_tiers).map(([n,t])=>`<b>${esc(n)}</b> (${t.score}): ${t.teams.map(esc).join(', ')}`).join('<br>');
+  document.getElementById('evHow').innerHTML=`<h3>How the fixture score works</h3>
+    <p><b>Match score = competition weight × (0.5 + club A + club B) × ${FP.rivalry_multiplier} if it is a rivalry.</b> European ties with no UK club are multiplied by ${FP.no_uk_club_multiplier}. A period's score is the sum of its matches. Example: Manchester City v Manchester United in the Premier League = 1.0 × (0.5 + 1 + 1) × ${FP.rivalry_multiplier} = ${(2.5*FP.rivalry_multiplier).toFixed(2)}.</p>
+    <p><b>Competition weights:</b> ${Object.entries(FP.competition_weight).map(([k,v])=>`${esc(LEAGUE[k]||k)} ${v}`).join(' · ')}</p>
+    <p><b>Clubs:</b><br>${tiers}<br>Other UK clubs ${FP.default_uk_club}, other clubs ${FP.default_other}. Internationals count only when a home nation plays.</p>
+    <p>A judgement-based guide to expected UK interest, not a measured audience. It does not know kick-off slots, cup rounds or what is at stake. Weights are in <code>config.json</code> under <code>fixture_popularity</code>. Fixtures: ESPN public feed.</p>`; }
+}
+
+/* ======================= 04 FTP CATEGORY TRENDS ======================= */
+/* Categories: Prediction, Fantasy, Trivia, Elimination (and the gaming categories), each its topics combined.
+   Period figures reuse periodStats() so they match the Overview's category rows exactly. */
+const FTPCATS = (CFG.ftp_categories||[]).filter(k=>AGGS['__cat_'+k]);
+const catColor = i => SER[i%SER.length];
+const outlook13 = s => { if(!s) return NaN; const f=forecast(s,26,2); if(!f) return NaN; const c=complete(s);
+  return pct(mean(f.points.slice(0,13).map(p=>p.y)), mean(c.slice(c.length-52+1, c.length-52+14).map(p=>p.y))); };
+function renderCategory(){
+  const per=segVal('catPeriod'), yrs=+segVal('catRange');
+  if(!FTPCATS.length){ document.getElementById('catTiles').innerHTML='<div class="card empty">No category data yet. Run the refresh.</div>'; return; }
+  const rows=FTPCATS.map((k,i)=>{ const id='__cat_'+k, list=listOf(id)||[]; const st=periodStats(AGGS[id],per); const W=topicWeekly(id);
+    return {k, id, name:CATS[k]||k, list, st, W, mom13:W?momentum(W,13):NaN, out:outlook13(W), col:catColor(i)}; });
+  document.getElementById('catTiles').style.gridTemplateColumns=`repeat(${rows.length<=4?rows.length:3},minmax(0,1fr))`;
+  document.getElementById('catTiles').innerHTML=rows.map(r=>`<div class="card tile"><div class="lab"><span class="dot" style="background:${r.col}"></span>${esc(r.name)} · ${vsPrevLabel(per)}<i class="info" tabindex="0" data-tip="${esc(r.list.map(t=>t.label).join(', '))} combined with equal weight. ${vsPrevLabel(per)} headline; YOY and 2YOY below.">i</i></div>
+    <div class="big ${cls(r.st&&r.st.vsPrev)}">${sgnPlain(r.st&&r.st.vsPrev)}</div><div class="sub">${r.list.length} topic${r.list.length>1?'s':''}: ${esc(r.list.map(t=>t.label).join(', '))}</div>
+    <div class="rows"><div><span>YOY</span>${chip(r.st&&r.st.vsLY)}</div><div><span>2YOY</span>${chip(r.st&&r.st.vsLY2)}</div></div></div>`).join('');
+  const ws=rows.filter(r=>r.W); const last=Math.max(...ws.map(r=>r.W[r.W.length-1].x)); const from=last-yrs*52*WEEK;
+  lineChart(document.getElementById('catChart'), ws.map(r=>({label:r.name, data:complete(r.W).filter(p=>p.x>=from&&isFinite(p.y)), borderColor:r.col, borderWidth:2})), {xmin:from, tier:1});
+  legend('catLegend',[...ws.map(r=>[r.name,r.col]),...(JP.length?[['Jackpot win','#b8860b']]:[])]);
+  document.getElementById('catChartTitle').firstChild.textContent=`Category demand, weekly, last ${yrs} year${yrs>1?'s':''} (each topic's two-year average = 100)`;
+  document.getElementById('catTable').innerHTML=`<thead><tr><th>Category</th><th>Topics</th><th class="num">${vsPrevLabel(per)}</th><th class="num">YOY</th><th class="num">2YOY</th><th class="num">13-wk momentum</th><th class="num">Outlook, next 13 wks vs LY</th><th>Signal</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td><span class="dot" style="background:${r.col}"></span><b>${esc(r.name)}</b></td><td class="wrap">${esc(r.list.map(t=>t.label).join(', '))}</td><td class="num">${chip(r.st&&r.st.vsPrev)}</td><td class="num">${chip(r.st&&r.st.vsLY)}</td><td class="num">${chip(r.st&&r.st.vsLY2)}</td><td class="num">${chip(r.mom13)}</td><td class="num">${chip(r.out)}</td><td>${SIG[r.st?signal({...r.st,cur:99}):'insufficient']}</td></tr>`).join('')+'</tbody>';
+}
+
+/* ======================= 05 COMPETITORS ======================= */
+/* Shared scale: the competitor_shared groups (up to 5 terms each, all including the anchor, Super 6) joined through
+   the anchor with stitchBrands(), exactly as the betting dashboard joins its brand groups.
+   Own scale: each game's own weekly series (comp_<id>, or the matching topic's series), for fair % changes. */
+const COMPS = CFG.competitors||[];
+const CANCHOR = CFG.competitor_anchor||'super 6';
+const CS_GIDS = Object.entries(CFG.groups||{}).filter(([g,v])=>v.family==='competitor_shared'&&G[g]).map(([g])=>g);
+const CSHARED = CS_GIDS.length ? stitchBrands(G, CS_GIDS, CANCHOR) : {};
+const compOwn = c => groupSeries(G,'comp_'+c.id,c.term) || (()=>{ const t=(CFG.topics||[]).find(x=>x.term===c.term); return t?groupSeries(G,'topic_'+t.id,t.term):null; })();
+const COMP_PAL = ['#2a78d6','#1baf7a','#eb6834','#e34948','#6250d6','#eda100','#e87ba4','#008300','#0b1f3a','#9aa4b5','#c9a227'];
+function compRow(c){ const own=compOwn(c), sh=CSHARED[c.term]; const oc=own?complete(own):[];
+  const last26=oc.slice(-26).map(p=>p.y); const sparse=!oc.length || mean(last26)<1 || last26.filter(v=>v===0).length>13;
+  const lvl = sh ? mean(complete(sh).slice(-4).map(p=>p.y)) : NaN; const y4 = own ? yoy(own,4) : {chg:NaN};
+  return {c, own, sh, sparse, lvl, vsLY:sparse?NaN:y4.chg, mom:sparse?NaN:momentum(own,13)}; }
+function renderCompetitors(){
+  const sport=segVal('cpSport'), yrs=+segVal('cpRange');
+  const list=COMPS.filter(c=>sport==='all'||c.sport===sport||(c.term===CANCHOR));
+  const rows=list.map(compRow);
+  const colOf=(c,i)=> c.term===CANCHOR ? SER[0] : c.ours ? SER[2] : COMP_PAL[(i+2)%COMP_PAL.length];
+  const plot=rows.map((r,i)=>({...r,col:colOf(r.c,i)})).filter(r=>r.sh);
+  if(plot.length){ const last=Math.max(...plot.map(r=>r.sh[r.sh.length-1].x)), from=last-yrs*52*WEEK;
+    const order=[...plot].sort((a,b)=>(!!a.c.ours)-(!!b.c.ours));
+    lineChart(document.getElementById('cpChart'), order.map(r=>({label:`${r.c.game} (${r.c.brand})`, data:complete(r.sh).filter(p=>p.x>=from), borderColor:r.col, borderWidth:r.c.ours?2.6:1.5})), {xmin:from, fixtures:false});
+    legend('cpLegend',[...plot.map(r=>[`${r.c.game} · ${r.c.brand}`, r.col]),...(JP.length?[['Jackpot win','#b8860b']]:[])]);
+  } else { const old=Chart.getChart(document.getElementById('cpChart')); if(old) old.destroy(); document.getElementById('cpLegend').innerHTML='<span class="muted">No competitor data yet. Run the refresh.</span>'; }
+  document.getElementById('cpChartTitle').firstChild.textContent=`${sport==='racing'?'Racing':sport==='football'?'Football':'All'} prediction games: search interest, weekly, one scale, last ${yrs} year${yrs>1?'s':''}`;
+  const sig=r=>r.sparse?'insufficient':!isFinite(r.vsLY)?'insufficient':r.vsLY>=15?'above':r.vsLY<=-15?'below':'normal';
+  rows.sort((a,b)=>(b.c.ours?1:0)-(a.c.ours?1:0) || (isFinite(b.lvl)?b.lvl:-1)-(isFinite(a.lvl)?a.lvl:-1));
+  document.getElementById('cpTable').innerHTML=`<thead><tr><th>Game</th><th>Mechanic</th><th>Jackpot</th><th>Other prizes</th><th>Search term</th><th class="num">4-wk level</th><th class="num">vs LY</th><th class="num">13-wk momentum</th><th>Signal</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr${r.c.ours?' class="ours"':''}><td>${esc(r.c.game)}${r.c.ours?' <span class="pill ours">ours</span>':''}<br><span class="muted" style="font-size:11px">${esc(r.c.brand)} · ${esc(r.c.sport)}</span></td><td class="wrap">${esc(r.c.mechanic)}</td><td>${esc(r.c.jackpot)}</td><td class="wrap">${esc(r.c.other_prizes)}</td><td><code>${esc(r.c.term)}</code>${(CFG.ambiguous_terms||[]).includes(r.c.term)?' <span class="pill" title="This phrase has other meanings, so it over-counts">ambiguous</span>':''}</td><td class="num">${isFinite(r.lvl)?r.lvl.toFixed(1):'–'}</td><td class="num">${chip(r.vsLY)}</td><td class="num">${chip(r.mom)}</td><td>${SIG[sig(r)]}</td></tr>`).join('')+'</tbody>';
+  const sparse=rows.filter(r=>r.sparse).map(r=>r.c.game);
+  document.getElementById('cpNotes').innerHTML=[
+    `All games on the chart share one scale through ${esc(CANCHOR)}, which is in every Google request. Read the gap between lines as relative search interest, not entries or market share.`,
+    sparse.length?`Too sparse in Google search to compare: ${esc(sparse.join(', '))}. Google reports zero for most weeks, which usually means very little branded search.`:'Every game in this view has enough search to compare.',
+    'Generic phrases (Golden Goals, 6 Scores, Super 6) also pick up searches that are not about the game, so they read high; they are marked ambiguous.',
+    'Game details are from the FTP team\'s competitor slides. Edit them, or add games, in config.json under competitors.'].map(x=>`<li>${x}</li>`).join('');
+}
+
+/* ======================= 07 OUTLOOK ======================= */
+const fcTopic=document.getElementById('fcTopic'); fcTopic.innerHTML=topicOpts(true); fcTopic.onchange=()=>route();
+function renderOutlook(){
+  const term=fcTopic.value, s=topicWeekly(term); const name=aggName(term);
+  if(!s){ document.getElementById('fcTiles').innerHTML='<div class="card empty">No weekly data yet for this topic.</div>'; return; }
+  const f=forecast(s,26,2); const bt=backtest(s,26); const c=complete(s);
+  if(!f){ document.getElementById('fcTiles').innerHTML='<div class="card empty">Not enough history to forecast.</div>'; return; }
+  const next13=mean(f.points.slice(0,13).map(p=>p.y)), ly13=mean(c.slice(c.length-52+1, c.length-52+14).map(p=>p.y)), last13=mean(c.slice(-13).map(p=>p.y));
+  document.getElementById('fcTiles').innerHTML=[
+    `<div class="card tile"><div class="lab">${esc(name)}: next 13 weeks</div><div class="big ${cls(pct(next13,ly13))}">${sgnPlain(pct(next13,ly13))}</div><div class="sub">vs the same 13 weeks last year</div></div>`,
+    `<div class="card tile"><div class="lab">vs last 13 weeks</div><div class="big ${cls(pct(next13,last13))}">${sgnPlain(pct(next13,last13))}</div><div class="sub">seasonal lift or dip ahead</div></div>`,
+    `<div class="card tile"><div class="lab">Trend factor</div><div class="big">×${f.trend.toFixed(2)}</div><div class="sub">last 8 weeks vs the same weeks in prior years</div></div>`,
+    `<div class="card tile"><div class="lab">Back-test error</div><div class="big">${isFinite(bt)?bt.toFixed(0)+'%':'n/a'}</div><div class="sub">forecast made 26 weeks ago vs what happened</div></div>`].join('');
+  const from=c[c.length-1].x-52*WEEK;
+  lineChart(document.getElementById('fcChart'),[
+    {label:'Actual',data:c.filter(p=>p.x>=from),borderColor:SER[0]},
+    {label:'Forecast',data:f.points.map(p=>({x:p.x,y:p.y})),borderColor:css('--s2'),borderDash:[6,4]},
+    {label:'Range (high)',data:f.points.map(p=>({x:p.x,y:p.hi})),borderColor:'transparent',backgroundColor:'rgba(235,104,52,.12)',fill:'+1',hideTip:true,pointRadius:0},
+    {label:'Range (low)',data:f.points.map(p=>({x:p.x,y:p.lo})),borderColor:'transparent',hideTip:true,pointRadius:0}],{today:true});
+  legend('fcLegend',[['Actual (weekly)',SER[0]],['Forecast',css('--s2')],['Range from the two previous years','rgba(235,104,52,.35)']]);
+  document.getElementById('fcTitle').firstChild.textContent=`${name}: 26-week outlook`;
+  document.getElementById('fcHow').innerHTML=`<p><b>What it is:</b> an estimate of Google Trends interest in the topic for each of the next 26 weeks, on the same scale as the weekly history. Use it to time content, link-building and campaigns.</p>
+    <p><b>How it is made:</b> for each future week it takes the same week in the last two years (with the weeks either side, to smooth out one-offs), averages them, and multiplies by a trend factor: how the last 8 weeks compare with the same 8 weeks in those years (capped between ×0.5 and ×2). The band shows the range the two years imply.</p>
+    <p><b>Limits:</b> it does not know about fixtures that move year to year (for example Easter, cup draws or a home tournament) and will miss one-off news. The back-test shows how far a forecast made 26 weeks ago was from what happened.</p>`;
+  const peaks=[...f.points].sort((a,b)=>b.y-a.y).slice(0,5).sort((a,b)=>a.x-b.x);
+  document.getElementById('fcPeaks').innerHTML='<ul class="evlist">'+peaks.map(p=>`<li><span class="d">w/c ${fmtDY(p.x)}</span><span class="n">${eventsAt(p.x,p.x+WEEK-1).map(e=>esc(e.name)).join(', ')||'<span class="muted">seasonal high</span>'}</span><b>${p.y.toFixed(0)}</b></li>`).join('')+'</ul>';
+}
+
+/* ======================= 06 BRAND ======================= */
+const brHi=document.getElementById('brHi'), brRel=document.getElementById('brRel');
+if(brHi&&brRel){
+brHi.innerHTML='<option value="">None (our brands in colour)</option>'+BRANDLIST.filter(b=>!OURS.includes(b.term)).map(b=>`<option value="${esc(b.term)}">${esc(b.label)}</option>`).join('');
+brRel.innerHTML=BRANDLIST.filter(b=>REL[b.term]).map(b=>`<option value="${esc(b.term)}">${esc(b.label)}</option>`).join('');
+if(OURS.length&&REL[OURS[OURS.length-1]]) brRel.value=OURS[OURS.length-1]; /* default: Sky Bet */
+[brHi,brRel].forEach(e=>e.onchange=()=>route());
+}
+const relList=(list,kind,max=12)=>{ const l=cleanRelated(list).map(([q,v])=>[clean(q),v]).filter(([q])=>q); return l.length?'<ul class="evlist m">'+l.slice(0,max).map(([q,v])=>`<li><span class="n">${esc(q)}</span><b class="${kind==='rise'?'up':''}">${esc(kind==='rise'?clean(v):v)}</b></li>`).join('')+'</ul>':'<p class="note">Google returned no related queries.</p>'; };
+function renderBrand(){ /* Brand Intelligence tab removed Nov 2026 (clashes with Share of Search reporting); kept for reuse */ if(!document.getElementById('p-brand')) return;
+  const yrs=+segVal('brRange'), hi=brHi.value||null;
+  brandChart(document.getElementById('brChart'), yrs, hi, 'brLegend');
+  document.getElementById('brChartTitle').firstChild.textContent=`Brand Demand (Google Trends), weekly, last ${yrs} year${yrs>1?'s':''}`;
+  const rowsW=BRANDLIST.map(b=>{ const r=brandRow(b.term,'week'); const s=BRANDS[b.term]; r.y52=s?momentum(s,52):NaN; return r; });
+  const lsig=v=>!isFinite(v)?'insufficient':v>=15?'above':v<=-15?'below':'normal';
+  rowsW.sort((x,y)=>(y.lvl||0)-(x.lvl||0));
+  document.getElementById('brTable').innerHTML=`<thead><tr><th>Operator</th><th class="num">4-wk level</th><th class="num">4-wk level vs LY</th><th class="num">13-wk momentum</th><th class="num">52-wk vs previous 52</th><th>Signal</th></tr></thead><tbody>`+
+    rowsW.map(r=>{ return `<tr${r.ours?' class="ours"':''}><td><span class="dot" style="background:${bColor(r.b,hi)}"></span>${esc(r.label)}${AMBIG.includes(r.b)?' <span class="pill" title="Brand name also has non-betting meanings">ambiguous</span>':''}</td><td class="num">${isFinite(r.lvl)?r.lvl.toFixed(1):'–'}</td><td class="num">${chip(r.lvlYoY)}</td><td class="num">${chip(r.mom)}</td><td class="num">${chip(r.y52)}</td><td>${SIG[lsig(r.lvlYoY)]}</td></tr>`; }).join('')+'</tbody>';
+  const b=brRel.value; const R=REL[b]||{};
+  document.getElementById('brRelTop').innerHTML=relList(R.top,'top'); document.getElementById('brRelRise').innerHTML=relList(R.rising,'rise');
+  document.getElementById('brNotes').innerHTML=[
+    'Brand Demand (Google Trends) is interest in each brand name relative to the other operators. It is not market share and not Share of Search, which is a separate metric from Google\'s own data.',
+    'All 11 operators sit on one scale: three Google Trends requests are joined through Bet365, which appears in each.',
+    'Coral is marked ambiguous because the word also means the sea creature and the colour, so its numbers run high.',
+    `${esc(PORT)}: ${OURS.map(x=>esc(BLABEL[x]||x)).join(', ')}.`].map(x=>`<li>${x}</li>`).join('');
+}
+
+/* ======================= 08 REPORTING ======================= */
+function csv(rows){ return rows.map(r=>r.map(v=>{ const s=v===null||v===undefined||(typeof v==='number'&&!isFinite(v))?'':String(typeof v==='number'?+v.toFixed(3):v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(',')).join('\n'); }
+const iso = x => new Date(x).toISOString().slice(0,10);
+function exportsList(){
+  const out=[];
+  out.push(['topics-and-queries-week.csv','Topics and queries: last completed week', ()=>{ const s=LASTW; const r=[['type','name','topic','vertical','category','term_group','in_combined','week_start','vs_prev_week_pct','vs_same_week_ly_pct','vs_2yrs_pct','signal']];
+    const add=(type,t,tp)=>{ if(!aligned(t)) return; const st=periodStats(DD[t],'week',s); r.push([type,label(t),tp.label,tp.vertical,CATS[tp.category]||tp.category,tp.group||'',tp.in_combined===false?'no':'yes',iso(REF.x(s)),st.vsPrev,st.vsLY,st.vsLY2,signal(st)]); };
+    TOPICS.forEach(t=>{ add('topic',t.term,t); (t.queries||[]).forEach(q=>add('query',q,t)); }); return csv(r); }]);
+  out.push(['ftp-categories-weekly.csv','FTP categories, weekly index (two-year average = 100)', ()=>{ const r=[['category','week_start','index']]; FTPCATS.forEach(k=>{ const W=topicWeekly('__cat_'+k); (W?complete(W):[]).forEach(p=>r.push([CATS[k]||k,iso(p.x),p.y])); }); return csv(r); }]);
+  out.push(['competitors-weekly.csv','Competitor games, weekly, one scale and own scale', ()=>{ const r=[['game','brand','sport','term','week_start','shared_scale','own_scale']]; COMPS.forEach(c=>{ const sh=new Map((CSHARED[c.term]||[]).map(p=>[p.x,p.y])); (compOwn(c)||[]).forEach(p=>r.push([c.game,c.brand,c.sport,c.term,iso(p.x),sh.get(p.x),p.y])); }); return csv(r); }]);
+  out.push(['jackpot-wins.csv','Big jackpot wins (chart markers)', ()=>csv([['date','game','amount_gbp'],...((window.FIXTURES||{}).jackpots||[]).map(j=>[j.date,j.game,j.amount])])]);
+  if(WX) out.push(['uk-weather-daily.csv','UK daily rain and temperature (six-city average)', ()=>csv([['date','rain_mm','temp_c'],...WX.dates.map((d,i)=>[d,WX.rain[i],WX.temp[i]])])]);
+  out.push(['daily-yoy-long.csv','Daily this year vs last two years', ()=>{ const r=[['name','date','this_year','last_year','two_years_ago']]; for(const t of Object.keys(Y)){ const D=DD[t]; for(let i=0;i<=D.last;i++) r.push([label(t),iso(D.x(i)),D.ty[i],D.ly[i],D.ly2[i]]); } return csv(r); }]);
+  out.push(['topics-weekly-5y.csv','Topics, weekly, five years', ()=>{ const r=[['topic','week_start','index','partial']]; TOPICS.forEach(t=>{ const s=groupSeries(G,'topic_'+t.id,t.term); (s||[]).forEach(p=>r.push([t.label,iso(p.x),p.y,p.partial?1:0])); }); return csv(r); }]);
+  out.push(['fixtures-scored.csv','Football fixtures with popularity score and FTP-ad flag', ()=>csv([['date','competition','home','away','score','popularity','ftp_ad','reasons'],...MATCHES.map(m=>[iso(m.x),LEAGUE[m.code]||m.code,m.home,m.away,m.score,m.pop,m.ad?'yes':'',(m.why||[]).join('; ')])])]);
+  return out;
+}
+function renderReporting(){
+  const prev=segVal('ovPeriod'); document.querySelectorAll('#ovPeriod button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='week')); renderOverview();
+  document.querySelectorAll('#ovPeriod button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===prev));
+  if(OVERVIEW){ const O=OVERVIEW; const a=REF.x(LASTW), w=isoWeek(a);
+    const catLine = FTPCATS.map(k=>{ const st=periodStats(AGGS['__cat_'+k],'week'); return `${CATS[k]||k} ${sgnPlain(st&&st.vsPrev)} WOW / ${sgnPlain(st&&st.vsLY)} YOY`; }).join(' | ');
+    const ours = O.rows.filter(r=>(TOPICS.find(t=>t.term===r.t)||{}).ours);
+    const txt=[`UKI Free-to-Play search demand (${VERTNAME}) - weekly flash, Wk ${w.w} ${w.y} (${fmtD(a)} to ${fmtDY(a+6*DAY)})`,'',
+      `- Combined Demand - ${HEADNAME}: ${sgnPlain(O.A.vsPrev)} WOW, ${sgnPlain(O.A.vsLY)} YOY, ${sgnPlain(O.A.vsLY2)} 2YOY (${COMB.length} FTP topics combined).`,
+      ...(catLine?[`- By category: ${catLine}.`]:[]),
+      ...(ours.length?[`- Our games: ${ours.map(r=>`${r.label} ${r.sig==='insufficient'?'n/a':sgnPlain(r.st.vsPrev)+' WOW, '+sgnPlain(r.st.vsLY)+' YOY'}`).join(' | ')}.`]:[]),
+      ...(O.drv?[`- What drove it: ${O.drv.html.replace(/<[^>]+>/g,'').replace(/^What drove it: /,'')}`]:[]),
+      ...(O.gw?[`- ${O.gw.text}`]:[]),
+      ...((O.jps||[]).length?[`- Jackpot: ${O.jps.map(jpLong).join('; ')}.`]:[]),
+      `- Topics vs last year: ${O.rows.map(r=>`${r.label} ${r.sig==='insufficient'?'n/a':sgnPlain(r.st.vsLY)+(r.sig==='low'?' (low index)':'')}`).join(' | ')}.`,
+      ...(isFinite(O.fixY)&&VERT!=='gaming'?[`- Fixtures: football fixture popularity ${sgnPlain(O.fixY)} vs last year (score ${O.fixA.tot.toFixed(1)} vs ${O.fixL.tot.toFixed(1)}), ${O.fixA.n} fixtures.`]:[]),
+      '','Source: Google Trends, United Kingdom. Relative search interest, not volumes: context for FTP entries, not a measure of them.'].join('\n');
+    document.getElementById('flash').textContent=ascii(txt); }
+  const ex=document.getElementById('exports'); ex.innerHTML='';
+  for(const [fn,lab,make] of exportsList()){
+    const row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;align-items:center';
+    row.innerHTML=`<span style="flex:1">${esc(lab)} <span class="muted">${fn}</span></span>`;
+    const dl=document.createElement('button'); dl.className='btn'; dl.textContent='Download';
+    dl.onclick=async()=>{ const ok=await saveFile(fn, new Blob([make()],{type:'text/csv'})); dl.textContent=ok?'✓ Saved':'Download'; setTimeout(()=>dl.textContent='Download',1500); };
+    const cp=document.createElement('button'); cp.className='btn'; cp.textContent='Copy';
+    cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(make()); cp.textContent='Copied'; }catch(e){ cp.textContent='Copy blocked'; } setTimeout(()=>cp.textContent='Copy',1500); };
+    row.append(dl,cp); ex.append(row); }
+  const st=T.status||{};
+  document.getElementById('statusNote').textContent=`Region: United Kingdom (geo ${T.geo||CFG.geo||'GB'}). Last refresh ${T.pulled||'-'}. Stale rows keep their last good data.`;
+  const gq=k=>(((CFG.groups||{})[k]||{}).terms||[k.slice(2)])[0];
+  const nm=k=>/^yoy:/.test(k)?`Daily: ${label(k.slice(4))}`:/^cmp:(week|mtd):/.test(k)?`Exact compare (${k.split(':')[1]==='week'?'last week':'month to date'}): ${label(k.replace(/^cmp:\w+:/,''))}`:
+    /^topic_/.test(k)?'Weekly: '+((CFG.topics||[]).find(t=>t.id===k.slice(6))||{label:k.slice(6)}).label:/^q_/.test(k)?'Weekly query: '+gq(k):
+    /^comp_/.test(k)?'Weekly competitor: '+((COMPS.find(c=>c.id===k.slice(5))||{}).game||k.slice(5)):/^cs\d+$/.test(k)?'Competitors on one scale, request '+k.slice(2):
+    k==='weather'?'UK weather (Open-Meteo)':k==='fixtures:espn'?'Football fixtures (ESPN)':k;
+  document.getElementById('statusTable').innerHTML=`<thead><tr><th>Dataset</th><th>Last success (UTC)</th><th>Status</th></tr></thead><tbody>`+
+    Object.entries(st).sort().map(([k,v])=>`<tr><td>${esc(nm(k))}</td><td>${esc((v.ok_at||'-').replace('T',' ').replace('Z',''))}</td><td>${v.error?`<span class="sig below">stale: ${esc(v.error)}</span>`:'<span class="sig above">ok</span>'}</td></tr>`).join('')+'</tbody>';
+}
+document.getElementById('copyFlash').onclick=async e=>{ const b=e.currentTarget; try{ await navigator.clipboard.writeText(document.getElementById('flash').textContent); b.textContent='Copied'; }catch(_){ b.textContent='Select & copy'; } setTimeout(()=>b.textContent='Copy',1500); };
+
+/* ======================= PNG export: copy or download ======================= */
+async function saveFile(filename, blob){
+  try{ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); return true; }catch(e){ return false; }
+}
+function chartTitleFor(canvas){ const card=canvas.closest('.card'); const h=card&&card.querySelector('h3'); return ((h&&h.firstChild&&h.firstChild.textContent)||document.getElementById('pageTitle').textContent).trim(); }
+function chartPNG(canvas){
+  const dpr=canvas.width/canvas.clientWidth||1; const title=chartTitleFor(canvas);
+  const legendEl=canvas.closest('.chartbox').parentElement.querySelector('.legend');
+  const items=legendEl?[...legendEl.querySelectorAll(':scope > span')].map(sp=>({c:(sp.querySelector('.dot')||{}).style?.background||'#888', t:sp.textContent.trim()})):[];
+  const pad=18*dpr, head=46*dpr, foot=26*dpr; const f=s=>`${s*dpr}px system-ui,-apple-system,"Segoe UI",sans-serif`;
+  const meas=document.createElement('canvas').getContext('2d'); meas.font=f(11.5); let rows=items.length?1:0, lx=0; const maxW=canvas.width;
+  for(const it of items){ const w=meas.measureText(it.t).width+30*dpr; if(lx+w>maxW){ rows++; lx=0; } lx+=w; }
+  const legH=rows*20*dpr;
+  const out=document.createElement('canvas'); out.width=canvas.width+pad*2; out.height=canvas.height+head+legH+foot+pad;
+  const x=out.getContext('2d'); x.fillStyle='#ffffff'; x.fillRect(0,0,out.width,out.height);
+  x.fillStyle='#0b0b0b'; x.font=`600 ${f(15)}`; x.fillText(title, pad, pad+12*dpr);
+  x.fillStyle='#52514e'; x.font=f(11.5); x.fillText(document.getElementById('pageTitle').textContent+' · '+(CFG.title||'UKI Free-to-Play Search Demand'), pad, pad+30*dpr);
+  x.drawImage(canvas, pad, head+pad*0.4);
+  let cx=pad, cy=head+pad*0.4+canvas.height+16*dpr; x.font=f(11.5);
+  for(const it of items){ const w=x.measureText(it.t).width+30*dpr; if(cx+w>pad+maxW){ cx=pad; cy+=20*dpr; } x.fillStyle=it.c; x.beginPath(); x.arc(cx+4*dpr, cy-4*dpr, 4*dpr, 0, Math.PI*2); x.fill(); x.fillStyle='#52514e'; x.fillText(it.t, cx+12*dpr, cy); cx+=w; }
+  x.fillStyle='#898781'; x.font=f(10.5);
+  x.fillText(`Source: Google Trends (United Kingdom), relative interest, not search volumes.${T.pulled?' Data '+T.pulled.slice(0,10)+'.':''}`, pad, out.height-pad*0.6);
+  return new Promise(res=>out.toBlob(res,'image/png'));
+}
+/* fallback when the browser blocks clipboard access: show the image so it can be right-clicked and copied */
+function showPng(blob, title){ if(!blob) return; const u=URL.createObjectURL(blob); const o=document.createElement('div'); o.className='pngoverlay';
+  o.innerHTML=`<div><div style="display:flex;gap:10px;align-items:center"><b style="flex:1">This browser blocked direct copying. Right-click the image and choose <i>Copy image</i>, then paste into Slack.</b><button class="btn" type="button">Close</button></div><img alt="${esc(title)}" src="${u}"></div>`;
+  const close=()=>{ o.remove(); URL.revokeObjectURL(u); }; o.querySelector('button').onclick=close; o.onclick=e=>{ if(e.target===o) close(); }; document.body.appendChild(o); }
+const slug = t => t.toLowerCase().replace(/[“”"']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70);
+function addPngButtons(){
+  document.querySelectorAll('.page.on .chartbox').forEach(box=>{
+    if(box.previousElementSibling && box.previousElementSibling.classList.contains('pngbar')) return;
+    const bar=document.createElement('div'); bar.className='pngbar';
+    const cp=document.createElement('button'); cp.type='button'; cp.textContent='Copy PNG'; cp.title='Copy this chart as an image, ready to paste into email, slides or Teams';
+    cp.onclick=()=>{ const c=box.querySelector('canvas'); if(!c||!Chart.getChart(c)) return; cp.textContent='…';
+      const made=chartPNG(c);
+      /* hand the clipboard a promise straight away, inside the click, so Chrome, Edge and Safari keep the permission while the image is drawn */
+      let job; try{ job=navigator.clipboard.write([new ClipboardItem({'image/png':made})]); }catch(e){ job=Promise.reject(e); }
+      job.then(()=>{ cp.textContent='✓ Copied: paste into Slack'; })
+         .catch(async()=>{ cp.textContent='Copy PNG'; showPng(await made, chartTitleFor(c)); })
+         .finally(()=>setTimeout(()=>cp.textContent='Copy PNG',2200)); };
+    const b=document.createElement('button'); b.type='button'; b.textContent='⤓ PNG'; b.title='Download this chart as a PNG image';
+    b.onclick=async()=>{ const c=box.querySelector('canvas'); if(!c||!Chart.getChart(c)) return; b.textContent='…';
+      const blob=await chartPNG(c); const ok=blob && await saveFile(`${slug(chartTitleFor(c))||'chart'}-${(T.pulled||'').slice(0,10)}.png`, blob);
+      b.textContent= ok?'✓ Saved':'⤓ PNG'; setTimeout(()=>b.textContent='⤓ PNG',1500); };
+    bar.append(cp,b); box.parentElement.insertBefore(bar, box);
+  });
+}
+
+/* ======================= get latest data (public data file, refreshed daily on GitHub) ======================= */
+function loadScript(src){ return new Promise((ok,bad)=>{ const el=document.createElement('script'); const t=setTimeout(()=>{ el.remove(); bad(new Error('timed out')); },15000);
+  el.src=src+(src.includes('?')?'&':'?')+'t='+Date.now(); el.onload=()=>{ clearTimeout(t); el.remove(); ok(); }; el.onerror=()=>{ clearTimeout(t); el.remove(); bad(new Error('blocked or not found')); }; document.head.appendChild(el); }); }
+async function fetchLatest(){
+  const errs=[];
+  /* 1) script files (work even where a company network or browser blocks data requests from a local file) */
+  for(const src of (CFG.live_data_scripts||[])){ try{ window.UKF2P_LATEST=null; await loadScript(src); if(window.UKF2P_LATEST&&window.UKF2P_LATEST.trends) return window.UKF2P_LATEST; errs.push(src+': empty'); }catch(e){ errs.push(src+': '+e.message); } }
+  /* 2) the JSON file */
+  if(CFG.live_data_url){ try{ const r=await fetch(CFG.live_data_url+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }catch(e){ errs.push(CFG.live_data_url+': '+e.message); } }
+  const e=new Error('unreachable'); e.detail=errs; throw e;
+}
+function storeLatest(L){ const s=JSON.stringify(L); try{ localStorage.setItem('ukf2p-live-v1',s); return true; }catch(e){} try{ sessionStorage.setItem('ukf2p-live-v1',s); return true; }catch(e){} return false; }
+async function getLatest(manual){
+  const btn=document.getElementById('getLatest'); if(!CFG.live_data_url && !(CFG.live_data_scripts||[]).length){ btn.style.display='none'; return; }
+  const say=(t,ms)=>{ btn.textContent=t; if(ms) setTimeout(()=>{ btn.textContent='⟳ Get latest data'; btn.title='Download the newest data (refreshed daily on GitHub) into this dashboard'; },ms); };
+  if(manual) say('Checking…');
+  try{
+    const L=await fetchLatest(); const newP=(L.trends||{}).pulled||'', curP=T.pulled||'';
+    if(newP>curP){
+      if(!storeLatest(L)){ if(manual) say('Newer data found, but this browser will not store it',6000); return; }
+      say('Loading newer data…'); setTimeout(()=>location.reload(),300);
+    } else if(manual) say('✓ Up to date ('+new Date(curP).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+')',4000);
+  }catch(e){ console.warn('Get latest data failed',e.detail||e); if(manual){ btn.title='Tried: '+(e.detail||[e.message]).join(' | '); say('Could not reach the data (hover for details)',8000); } }
+}
+document.getElementById('getLatest').onclick=()=>getLatest(true);
+try{ if(!sessionStorage.getItem('ukf2p-checked')){ sessionStorage.setItem('ukf2p-checked','1'); getLatest(false); } }catch(e){ getLatest(false); }
+
+/* ======================= router ======================= */
+const PAGES={overview:['Overview',renderOverview],weekly:['Weekly Analysis',renderWeekly],monthly:['Monthly Analysis',renderMonthly],category:['FTP Category Trends',renderCategory],competitors:['Competitors',renderCompetitors],event:['Event Demand',renderEvent],outlook:['Outlook (26 weeks)',renderOutlook],reporting:['Reporting & Exports',renderReporting]};
+function route(){
+  const k=(location.hash||'#overview').slice(1); const key=PAGES[k]?k:'overview';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+key));
+  document.querySelectorAll('aside a[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===key && !a.closest('.navfoot')));
+  document.getElementById('pageTitle').textContent = PAGES[key][0];
+  document.title = `${CFG.title||'UKI Free-to-Play Search Demand'} · ${PAGES[key][0]}`;
+  try{ PAGES[key][1](); }catch(e){ console.error(e); }
+  addPngButtons();
+}
+window.addEventListener('hashchange',()=>{ route(); window.scrollTo(0,0); });
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+{
+  "_readme": "Edit this file to change what is tracked. Region is fixed to the United Kingdom (geo GB). Each entry in 'topics' is one Google Trends term: either a Google Trends topic ID (term starts with /m/ or /g/) or a plain search term in lower case. 'vertical' (sports | gaming) drives the Sports / Gaming toggle; 'category' groups topics in the Overview table and the FTP Category Trends tab; 'group' is the term group from the FTP brief. Topics with \"in_combined\": false are context (broad terms such as Sky Sports or ITV) and are shown but kept out of the headline figure. New topics can be added with \"term\": null plus 'search', 'titles' and optionally 'type': the refresh looks the topic ID up through Trends autocomplete and saves it to data/topic_ids.json (this file is never rewritten). Weekly groups (one Google request each) are generated automatically from topics, queries and competitors.",
+  "title": "UKI Free-to-Play Search Demand",
+  "subtitle": "Free-to-Play · Google Trends · United Kingdom",
+  "credit": "Created by Jacob Whitmore",
+  "stakeholder": "Free-to-Play team (Super 6 and ITV7)",
+  "portfolio_label": "Our FTP games",
+  "live_data_url": "https://raw.githubusercontent.com/jacob-flutter/uk-f2p-demand-data/main/latest.json",
+  "live_data_scripts": [
+    "https://jacob-flutter.github.io/uk-f2p-demand-data/latest.js",
+    "https://cdn.jsdelivr.net/gh/jacob-flutter/uk-f2p-demand-data@main/latest.js"
+  ],
+  "geo": "GB",
+  "hl": "en-GB",
+  "verticals": {
+    "sports": "Sports FTP",
+    "gaming": "Gaming FTP"
+  },
+  "topic_categories": {
+    "prediction": "Prediction",
+    "fantasy": "Fantasy",
+    "trivia": "Trivia",
+    "elimination": "Elimination",
+    "spin_win": "Spin & win games",
+    "gaming_offers": "Gaming free offers",
+    "broadcast": "Brand & broadcast (context)",
+    "football": "Football context",
+    "generic": "Generic free-to-play (context)",
+    "gaming_context": "Gaming context"
+  },
+  "ftp_categories": ["prediction", "fantasy", "trivia", "elimination", "spin_win", "gaming_offers"],
+  "topics": [
+    {
+      "id": "super_6",
+      "label": "Super 6",
+      "term": "super 6",
+      "vertical": "sports",
+      "category": "prediction",
+      "group": "Brand/broadcast",
+      "ours": true,
+      "trends_name": "search term \"super 6\" (no Google Trends topic exists; also matches Scottish rugby's Super6, which is small in UK search)",
+      "queries": ["super 6 this week", "super 6 results", "super 6 jackpot", "sky super 6"]
+    },
+    {
+      "id": "itv7",
+      "label": "ITV7",
+      "term": "itv7",
+      "vertical": "sports",
+      "category": "prediction",
+      "group": "Brand/broadcast",
+      "ours": true,
+      "trends_name": "search term \"itv7\" (no Google Trends topic exists)",
+      "queries": ["itv 7", "itv7 results", "itv7 tips"]
+    },
+    {
+      "id": "prediction_games",
+      "label": "Prediction games",
+      "term": "/m/02rpvv3",
+      "vertical": "sports",
+      "category": "prediction",
+      "group": "Generic",
+      "trends_name": "Prediction game (Google Trends topic)",
+      "queries": ["prediction games", "predict and win", "sports predictor"]
+    },
+    {
+      "id": "football_predictions",
+      "label": "Football predictions",
+      "term": "football predictions",
+      "vertical": "sports",
+      "category": "prediction",
+      "group": "Generic",
+      "trends_name": "search term \"football predictions\"",
+      "queries": ["premier league predictions", "score predictions", "correct score", "football predictions today"]
+    },
+    {
+      "id": "racing_predictions",
+      "label": "Racing predictions & tips",
+      "term": "horse racing tips",
+      "vertical": "sports",
+      "category": "prediction",
+      "group": "Generic",
+      "trends_name": "search term \"horse racing tips\" (the usual UK phrasing; \"racing predictions\" is tracked as a query)",
+      "queries": ["racing predictions", "itv racing tips"]
+    },
+    {
+      "id": "fantasy_football",
+      "label": "Fantasy football",
+      "term": "/m/072pp2",
+      "vertical": "sports",
+      "category": "fantasy",
+      "group": "Adjacent FTP",
+      "trends_name": "Fantasy football (Google Trends topic: Game, association football)",
+      "queries": ["fantasy football", "fantasy football tips"]
+    },
+    {
+      "id": "fpl",
+      "label": "Fantasy Premier League",
+      "term": "/g/11bwf528_3",
+      "vertical": "sports",
+      "category": "fantasy",
+      "group": "Adjacent FTP",
+      "trends_name": "Fantasy Premier League (Google Trends topic: Software)",
+      "queries": ["fpl", "fpl tips", "fpl team news", "fpl deadline"]
+    },
+    {
+      "id": "sky_fantasy",
+      "label": "Sky Sports Fantasy Football",
+      "term": "sky sports fantasy football",
+      "vertical": "sports",
+      "category": "fantasy",
+      "group": "Adjacent FTP",
+      "trends_name": "search term \"sky sports fantasy football\"",
+      "queries": ["sky fantasy football"]
+    },
+    {
+      "id": "football_quiz",
+      "label": "Football quizzes & trivia",
+      "term": "football quiz",
+      "vertical": "sports",
+      "category": "trivia",
+      "group": "Football quizzes / trivia",
+      "trends_name": "search term \"football quiz\" (the Quiz topic is too broad)",
+      "queries": ["football trivia", "premier league quiz", "guess the footballer"]
+    },
+    {
+      "id": "last_man_standing",
+      "label": "Last man standing (football)",
+      "term": "last man standing football",
+      "vertical": "sports",
+      "category": "elimination",
+      "group": "Elimination games",
+      "trends_name": "search term \"last man standing football\" (\"last man standing\" alone is mostly the sitcom)",
+      "queries": []
+    },
+    {
+      "id": "eliminator",
+      "label": "Eliminator (Paddy Power)",
+      "term": "paddy power eliminator",
+      "vertical": "sports",
+      "category": "elimination",
+      "group": "Competitor",
+      "trends_name": "search term \"paddy power eliminator\" (\"eliminator\" alone is too generic)",
+      "queries": []
+    },
+    {
+      "id": "beat_the_drop",
+      "label": "Beat the Drop",
+      "term": "beat the drop",
+      "vertical": "sports",
+      "category": "elimination",
+      "group": "Competitor",
+      "trends_name": "search term \"beat the drop\"",
+      "queries": []
+    },
+    {
+      "id": "final_one_standing",
+      "label": "Final One Standing (William Hill)",
+      "term": "final one standing",
+      "vertical": "sports",
+      "category": "elimination",
+      "group": "Competitor",
+      "trends_name": "search term \"final one standing\"",
+      "queries": []
+    },
+    {
+      "id": "free_to_play",
+      "label": "Free to play",
+      "term": "free to play",
+      "vertical": "sports",
+      "category": "generic",
+      "group": "Core",
+      "in_combined": false,
+      "trends_name": "search term \"free to play\" (mostly video games; context only)",
+      "queries": ["ftp games", "free games"]
+    },
+    {
+      "id": "free_bet",
+      "label": "Free bet",
+      "term": "free bet",
+      "vertical": "sports",
+      "category": "generic",
+      "group": "Free offers",
+      "in_combined": false,
+      "trends_name": "search term \"free bet\" (licensed betting offers; context only)",
+      "queries": ["free bet no deposit", "betting offers"]
+    },
+    {
+      "id": "sky_sports",
+      "label": "Sky Sports",
+      "term": "/m/04yg0g",
+      "vertical": "sports",
+      "category": "broadcast",
+      "group": "Brand/broadcast",
+      "in_combined": false,
+      "trends_name": "Sky Sports (Google Trends topic: Television channel)",
+      "queries": []
+    },
+    {
+      "id": "itv",
+      "label": "ITV",
+      "term": "/m/0fxqm",
+      "vertical": "sports",
+      "category": "broadcast",
+      "group": "Brand/broadcast",
+      "in_combined": false,
+      "trends_name": "ITV (Google Trends topic: Broadcasting television network)",
+      "queries": ["itv racing"]
+    },
+    {
+      "id": "premier_league",
+      "label": "Premier League",
+      "term": "/m/02_tc",
+      "vertical": "sports",
+      "category": "football",
+      "group": "Football context",
+      "in_combined": false,
+      "trends_name": "Premier League (Google Trends topic: football league; same ID as the betting dashboard)",
+      "queries": []
+    },
+    {
+      "id": "champions_league",
+      "label": "Champions League",
+      "term": "/m/0c1q0",
+      "vertical": "sports",
+      "category": "football",
+      "group": "Football context",
+      "in_combined": false,
+      "trends_name": "UEFA Champions League (Google Trends topic; same ID as the betting dashboard)",
+      "queries": []
+    },
+    {
+      "id": "world_cup",
+      "label": "FIFA World Cup",
+      "term": "/m/030q7",
+      "vertical": "sports",
+      "category": "football",
+      "group": "Football context",
+      "in_combined": false,
+      "trends_name": "FIFA World Cup (Google Trends topic: football competition; same ID as the betting dashboard)",
+      "queries": []
+    },
+    {
+      "id": "free_spins",
+      "label": "Free spins",
+      "term": "free spins",
+      "vertical": "gaming",
+      "category": "gaming_offers",
+      "group": "Gaming FTP",
+      "trends_name": "search term \"free spins\" (no Google Trends topic exists)",
+      "queries": ["free spins no deposit", "daily free spins"]
+    },
+    {
+      "id": "no_deposit_bonus",
+      "label": "No deposit bonus",
+      "term": "no deposit bonus",
+      "vertical": "gaming",
+      "category": "gaming_offers",
+      "group": "Gaming FTP",
+      "trends_name": "search term \"no deposit bonus\"",
+      "queries": []
+    },
+    {
+      "id": "slots_bonus",
+      "label": "Slots bonus",
+      "term": "slots bonus",
+      "vertical": "gaming",
+      "category": "gaming_offers",
+      "group": "Gaming FTP",
+      "trends_name": "search term \"slots bonus\"",
+      "queries": ["slot bonus", "casino bonus"]
+    },
+    {
+      "id": "win_cash",
+      "label": "Win cash",
+      "term": "win cash",
+      "vertical": "gaming",
+      "category": "gaming_offers",
+      "group": "Gaming FTP",
+      "trends_name": "search term \"win cash\" (the brief's \"Cash\" on its own is too broad to read)",
+      "queries": ["free cash", "win money"]
+    },
+    {
+      "id": "prize_wheel",
+      "label": "Prize wheel",
+      "term": "prize wheel",
+      "vertical": "gaming",
+      "category": "spin_win",
+      "group": "Gaming FTP",
+      "trends_name": "search term \"prize wheel\"",
+      "queries": ["spin the wheel"]
+    },
+    {
+      "id": "super_spins",
+      "label": "Super Spins",
+      "term": "super spins",
+      "vertical": "gaming",
+      "category": "spin_win",
+      "group": "Gaming FTP",
+      "ours": true,
+      "trends_name": "search term \"super spins\"",
+      "queries": []
+    },
+    {
+      "id": "prize_machine",
+      "label": "Prize Machine",
+      "term": "prize machine",
+      "vertical": "gaming",
+      "category": "spin_win",
+      "group": "Gaming FTP",
+      "ours": true,
+      "trends_name": "search term \"prize machine\"",
+      "queries": []
+    },
+    {
+      "id": "free_slots",
+      "label": "Free slots",
+      "term": "free slots",
+      "vertical": "gaming",
+      "category": "spin_win",
+      "group": "Gaming FTP",
+      "trends_name": "search term \"free slots\" (stands in for the brief's \"Gaming FTP\", which has no search volume)",
+      "queries": ["free slot games"]
+    },
+    {
+      "id": "slot_machine",
+      "label": "Slot machines",
+      "term": "/m/077hz",
+      "vertical": "gaming",
+      "category": "gaming_context",
+      "group": "Gaming context",
+      "in_combined": false,
+      "trends_name": "Slot Machine (Google Trends topic)",
+      "queries": []
+    }
+  ],
+  "competitor_anchor": "super 6",
+  "competitors": [
+    {"id": "super_6", "brand": "SBG", "game": "Super 6", "sport": "football", "term": "super 6", "mechanic": "Predict 6 correct scores", "jackpot": "£1,000,000", "other_prizes": "£5,000", "ours": true},
+    {"id": "bet365_6_scores", "brand": "Bet365", "game": "6 Scores", "sport": "football", "term": "6 scores", "mechanic": "Predict 6 correct scores", "jackpot": "£250,000", "other_prizes": "£20k (5), £10k (4), £5 credit (3), £2 credit (2)"},
+    {"id": "wh_final_one_standing", "brand": "William Hill", "game": "Final One Standing", "sport": "football", "term": "final one standing", "mechanic": "Pick 1 winning team a week; advance if correct, else eliminated", "jackpot": "£50,000", "other_prizes": "—"},
+    {"id": "lads_123", "brand": "Ladbrokes", "game": "Lads 123", "sport": "football", "term": "lads 123", "mechanic": "Predict 3 scores", "jackpot": "£10,000 shared", "other_prizes": "£2 BB + Free Bet (2), 500 Ladbucks (1)"},
+    {"id": "betmgm_golden_goals", "brand": "BetMGM", "game": "Golden Goals", "sport": "football", "term": "golden goals", "mechanic": "Predict 6 scores", "jackpot": "£100,000", "other_prizes": "£5k (5), £10 free bet (4), £5 bet builder (3), £1 free acca (2)"},
+    {"id": "coral_super_series", "brand": "Coral", "game": "Football Super Series", "sport": "football", "term": "football super series", "mechanic": "Predict match stats (e.g. corners)", "jackpot": "£10,000 shared", "other_prizes": "£2 bet builder (3), £1 bet builder (2), 20 Coral coins entry"},
+    {"id": "ladbrokes_seven", "brand": "Ladbrokes", "game": "Seven", "sport": "football", "term": "ladbrokes seven", "mechanic": "Pick 7 players; a point if they score first or last; shared jackpot if all 7 score", "jackpot": "£100,000 shared", "other_prizes": "£250 cash (6), £20 free football bet (5), £5 (4), £2 (3)"},
+    {"id": "virgin_fives", "brand": "Virgin Bet", "game": "Fives", "sport": "football", "term": "virgin bet fives", "mechanic": "5 random players; cash per goal (max 250)", "jackpot": "Up to £50 cash a goal", "other_prizes": "Cash for goals scored"},
+    {"id": "six_score_challenge", "brand": "Generic term", "game": "6 Score Challenge", "sport": "football", "term": "6 score challenge", "mechanic": "Search term from the brief", "jackpot": "—", "other_prizes": "—"},
+    {"id": "itv7_racing", "brand": "ITV7", "game": "ITV7 Racing", "sport": "racing", "term": "itv7", "mechanic": "Predict the winners of 7 races", "jackpot": "£1k–£50k (BAU)", "other_prizes": "Consolation £100–£1k", "ours": true},
+    {"id": "bet365_6_horses", "brand": "Bet365", "game": "6 Horses Challenge", "sport": "racing", "term": "6 horses challenge", "mechanic": "Predict the winners of 6 races", "jackpot": "£50k–£100k", "other_prizes": "5 correct £10k, 4 correct £5, 3 correct £2 bet credit"},
+    {"id": "pp_eliminator", "brand": "Paddy Power", "game": "Eliminator", "sport": "racing", "term": "paddy power eliminator", "mechanic": "Several chances a race; final race pick one; advance if it wins, else eliminated", "jackpot": "£10,000 shared", "other_prizes": "No"},
+    {"id": "wh_lucky_stable", "brand": "William Hill", "game": "Lucky Stable", "sport": "racing", "term": "lucky stable", "mechanic": "5 random races; 3, 4 or 5 winners share a £5k jackpot", "jackpot": "£5,000 shared", "other_prizes": "No"},
+    {"id": "beat_the_drop", "brand": "Generic term", "game": "Beat the Drop", "sport": "racing", "term": "beat the drop", "mechanic": "Search term from the brief", "jackpot": "—", "other_prizes": "—"}
+  ],
+  "brand_intelligence": false,
+  "brands": [
+    {"term": "super 6", "label": "Super 6"},
+    {"term": "sky bet free to play", "label": "Sky Bet Free-to-Play"},
+    {"term": "paddy power free games", "label": "Paddy Power free games"},
+    {"term": "betfair free games", "label": "Betfair free games"}
+  ],
+  "our_brands": ["super 6", "sky bet free to play", "paddy power free games", "betfair free games"],
+  "anchor": "super 6",
+  "intervals": {
+    "_readme": "Hours before each dataset is pulled again. Weekly five-year series change slowly; daily series are pulled every day; example queries every few days to keep the request count down.",
+    "weekly_ttl_hours": 144,
+    "topic_daily_ttl_hours": 20,
+    "query_daily_ttl_hours": 68,
+    "compare_ttl_hours": 20
+  },
+  "yoy_daily": {
+    "days": 120,
+    "years_back": 2
+  },
+  "weather": {
+    "_readme": "Daily rainfall and mean temperature from Open-Meteo (free, no key), averaged over six UK cities. Exploratory: tests whether wet or warm days move FTP search.",
+    "enabled": true,
+    "ttl_hours": 20,
+    "locations": [
+      {"name": "London", "lat": 51.51, "lon": -0.13},
+      {"name": "Birmingham", "lat": 52.49, "lon": -1.89},
+      {"name": "Manchester", "lat": 53.48, "lon": -2.24},
+      {"name": "Glasgow", "lat": 55.86, "lon": -4.25},
+      {"name": "Cardiff", "lat": 51.48, "lon": -3.18},
+      {"name": "Belfast", "lat": 54.6, "lon": -5.93}
+    ]
+  },
+  "ambiguous_terms": ["super 6", "golden goals", "6 scores"],
+  "football_feed": {
+    "days_back": 120,
+    "days_ahead": 60,
+    "compare_years_back": 1,
+    "leagues": {
+      "eng.1": {"name": "Premier League"},
+      "uefa.champions": {"name": "Champions League", "midweek_only": true},
+      "uefa.europa": {"name": "Europa League", "midweek_only": true},
+      "eng.2": {"name": "Championship"},
+      "eng.3": {"name": "League One"},
+      "eng.4": {"name": "League Two"},
+      "eng.fa": {"name": "FA Cup"},
+      "eng.league_cup": {"name": "Carabao Cup", "midweek_only": true},
+      "sco.1": {"name": "Scottish Premiership"}
+    },
+    "international": {
+      "uefa.nations": {"name": "Nations League"},
+      "fifa.worldq.uefa": {"name": "World Cup qualifying"},
+      "fifa.friendly": {"name": "International friendlies"},
+      "fifa.world": {"name": "FIFA World Cup"}
+    },
+    "home_nations": ["England", "Scotland", "Wales", "Northern Ireland", "Republic of Ireland"]
+  },
+  "fixture_popularity": {
+    "_readme": "Match popularity score = competition weight x (0.5 + club A + club B) x rivalry multiplier; European ties with no UK club are multiplied by no_uk_club_multiplier. A judgement-based proxy for how much UK interest a match draws, not a measured audience. Same weights as the betting dashboard.",
+    "competition_weight": {
+      "eng.1": 1.0, "uefa.champions": 0.9, "uefa.europa": 0.5, "eng.fa": 0.5, "eng.league_cup": 0.4,
+      "eng.2": 0.3, "sco.1": 0.3, "fifa.world": 1.0, "fifa.worldq.uefa": 0.8, "uefa.nations": 0.7,
+      "fifa.friendly": 0.4, "eng.3": 0.15, "eng.4": 0.1
+    },
+    "club_tiers": {
+      "big club": {"score": 1.0, "teams": ["Liverpool", "Manchester United", "Manchester City", "Arsenal", "Chelsea", "Tottenham Hotspur"]},
+      "well-supported club": {"score": 0.5, "teams": ["Newcastle United", "Aston Villa", "Everton", "West Ham United", "Leeds United", "Sunderland", "Nottingham Forest", "Celtic", "Rangers"]},
+      "European giant": {"score": 0.5, "teams": ["Real Madrid", "Barcelona", "Bayern Munich", "Paris Saint-Germain", "Juventus", "Internazionale", "AC Milan", "Atlético Madrid", "Borussia Dortmund"]}
+    },
+    "nations": {"England": 1.0, "Scotland": 0.6, "Wales": 0.5, "Republic of Ireland": 0.5, "Northern Ireland": 0.4},
+    "default_uk_club": 0.2,
+    "default_other": 0.05,
+    "rivalry_multiplier": 1.25,
+    "no_uk_club_multiplier": 0.3,
+    "rivalries": [
+      ["Liverpool", "Manchester United"], ["Liverpool", "Everton"], ["Liverpool", "Manchester City"],
+      ["Manchester United", "Manchester City"], ["Manchester United", "Leeds United"], ["Manchester United", "Arsenal"],
+      ["Arsenal", "Tottenham Hotspur"], ["Arsenal", "Chelsea"], ["Chelsea", "Tottenham Hotspur"],
+      ["Newcastle United", "Sunderland"], ["Aston Villa", "Birmingham City"], ["Celtic", "Rangers"],
+      ["Heart of Midlothian", "Hibernian"], ["Sheffield United", "Leeds United"], ["Cardiff City", "Swansea City"],
+      ["England", "Scotland"], ["England", "Wales"]
+    ]
+  }
+}
