@@ -12,10 +12,10 @@
   "tried_at": "2026-12-09T07:54:46Z"
  },
  "cmp:mtd:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-08T07:13:14Z",
+  "error": null,
+  "ok_at": "2026-12-09T10:57:43Z",
   "source": "google",
-  "tried_at": "2026-12-09T07:49:31Z"
+  "tried_at": "2026-12-09T10:57:37Z"
  },
  "cmp:mtd:/m/030q7": {
   "error": null,
@@ -186,10 +186,10 @@
   "tried_at": "2026-12-09T07:44:51Z"
  },
  "cmp:week:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-08T07:03:12Z",
+  "error": null,
+  "ok_at": "2026-12-09T10:57:25Z",
   "source": "google",
-  "tried_at": "2026-12-09T07:39:55Z"
+  "tried_at": "2026-12-09T10:57:18Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-09T07:26:24Z",
+  "ok_at": "2026-12-09T10:55:31Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-09T07:26:24Z"
+  "tried_at": "2026-12-09T10:55:31Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -858,10 +858,10 @@
   "tried_at": "2026-12-09T07:33:49Z"
  },
  "yoy:/m/02rpvv3": {
-  "error": "google: ValueError: daily response failed sanity checks (empty or all zero)",
-  "ok_at": "2026-12-08T06:48:39Z",
+  "error": null,
+  "ok_at": "2026-12-09T10:57:08Z",
   "source": "google",
-  "tried_at": "2026-12-09T07:28:33Z"
+  "tried_at": "2026-12-09T10:55:31Z"
  },
  "yoy:/m/030q7": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-05T06:48:36Z",
   "source": "google",
-  "tried_at": "2026-12-09T07:58:39Z"
+  "tried_at": "2026-12-09T10:57:55Z"
  },
  "yoy:super 6 results": {
   "error": null,
