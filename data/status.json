@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-09T10:55:31Z",
+  "ok_at": "2026-12-09T14:38:26Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-09T10:55:31Z"
+  "tried_at": "2026-12-09T14:38:26Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -1218,10 +1218,10 @@
   "tried_at": "2026-12-09T07:26:25Z"
  },
  "yoy:super 6 jackpot": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-05T06:48:36Z",
+  "error": null,
+  "ok_at": "2026-12-09T14:40:02Z",
   "source": "google",
-  "tried_at": "2026-12-09T10:57:55Z"
+  "tried_at": "2026-12-09T14:38:26Z"
  },
  "yoy:super 6 results": {
   "error": null,
