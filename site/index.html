@@ -631,7 +631,7 @@ function cmpOne(term, per, a, b){
 function cmpStats(D, per, a, b){
   if(D.term) return cmpOne(D.term, per, a, b);
   if(!D.agg) return null;
-  const L=D.list||COMB; const parts=L.map(t=>cmpOne(t.term,per,a,b)).filter(c=>c&&c.ly>0); if(parts.length!==L.length) return null;
+  const L=D.used||D.list||COMB; /* dense topics only, as in aggOf */ const parts=L.map(t=>cmpOne(t.term,per,a,b)).filter(c=>c&&c.ly>0); if(parts.length!==L.length) return null;
   /* combined: each topic indexed to its own same-period-last-year = 100, then averaged with equal weight */
   const avg=k=>mean(parts.map(c=>c[k]/c.ly*100)); const cur=avg('cur'), prev=avg('prev'), ly2=avg('ly2');
   return {cur,prev,ly:100,ly2,zeros:0,vsPrev:pct(cur,prev),vsLY:pct(cur,100),vsLY2:pct(cur,ly2),precise:true};
@@ -641,7 +641,7 @@ function cmpStats(D, per, a, b){
 function momRange(D, y, m, ms){ const mtd = ms.b===D.last && new Date(D.x(D.last)+DAY).getUTCDate()!==1; const days=ms.b-ms.a+1;
   const pmLen=new Date(Date.UTC(y,m,0)).getUTCDate(), pa=ms.a-pmLen, pb=pa+(mtd?Math.min(days,pmLen):pmLen)-1; return {pa,pb,mtd,prev: pa>=0 ? avgRange(D.ty,pa,pb) : NaN}; }
 function momOf(D, y, m, ms){ if(D.agg){ /* combined: each topic's MOM ratio, rebased like the YOY figures */
-    const r=(D.list||COMB).map(t=>{ const d=DD[t.term]; const s2=d&&monthStats(d,y,m,d.last); if(!s2) return null; const q=momRange(d,y,m,s2); return q.prev>0? s2.cur/q.prev : null; });
+    const r=(D.used||D.list||COMB).map(t=>{ const d=DD[t.term]; const s2=d&&monthStats(d,y,m,d.last); if(!s2) return null; const q=momRange(d,y,m,s2); return q.prev>0? s2.cur/q.prev : null; });
     const ok=r.filter(x=>x!=null); const q=momRange(D,y,m,ms); return {...q, vs: ok.length===r.length ? (mean(ok)-1)*100 : pct(ms.cur,q.prev)}; }
   const q=momRange(D,y,m,ms); return {...q, vs:pct(ms.cur,q.prev)}; }
 function curMonth(){ const d=new Date(REF.x(REF.last)); return {y:d.getUTCFullYear(), m:d.getUTCMonth()}; }
