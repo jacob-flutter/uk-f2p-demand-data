@@ -584,8 +584,15 @@ document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{ con
 
 /* ---------- topic aggregate: each topic indexed to its own last-year average = 100, then averaged ---------- */
 function rebase(D){ const base=mean(D.ly.slice(0,D.last+1)); const f=v=>isFinite(base)&&base>0?v/base*100:NaN; return {n:D.n,last:D.last,x:D.x,ty:D.ty.map(f),ly:D.ly.map(f),ly2:D.ly2.map(f)}; }
-function aggOf(list){ const ds=list.filter(t=>aligned(t.term)).map(t=>rebase(DD[t.term])); if(!ds.length||!REF) return null;
-  const avg=k=>REF.ty.map((_,i)=>mean(ds.map(d=>d[k][i]))); return {n:REF.n,last:REF.last,x:REF.x,ty:avg('ty'),ly:avg('ly'),ly2:avg('ly2'),k:ds.length,agg:true,list}; }
+/* A topic goes into a combined line only if its series is dense: at most a quarter of its values are zero.
+   Exact-phrase searches with little volume come back from Google as mostly-zero days; indexed to a near-zero
+   last-year average, a handful of searches becomes 1,000+ and swamps every other topic. */
+const MAX_ZERO_SHARE = 0.25;
+const dense = vals => { const f=vals.filter(v=>v!==null&&isFinite(v)); return f.length>=8 && f.filter(v=>v===0).length/f.length<=MAX_ZERO_SHARE && mean(f)>0; };
+function aggOf(list){ const cand=list.filter(t=>aligned(t.term)); if(!cand.length||!REF) return null;
+  const ok=t=>{ const D=DD[t.term]; return dense(D.ly.slice(0,D.last+1)) && dense(D.ty.slice(0,D.last+1)); };
+  const used=cand.filter(ok), dropped=list.filter(t=>!used.includes(t)); if(!used.length) return null; const ds=used.map(t=>rebase(DD[t.term]));
+  const avg=k=>REF.ty.map((_,i)=>mean(ds.map(d=>d[k][i]))); return {n:REF.n,last:REF.last,x:REF.x,ty:avg('ty'),ly:avg('ly'),ly2:avg('ly2'),k:ds.length,agg:true,list,used,dropped}; }
 const CATS = CFG.topic_categories||{}; const catOf = t => t.category||'other';
 const HEADNAME = VERT==='all' ? 'All FTP Topics' : `${VERTNAME} Topics`;
 /* combined options: the headline set, then one per category. Each topic is indexed to itself (its own last-year
@@ -598,7 +605,7 @@ const isAgg = t => typeof t==='string' && t.startsWith('__');
 const listOf = t => (AGGLIST.find(x=>x[0]===t)||[])[2] || null;
 const aggName = t => (AGGLIST.find(x=>x[0]===t)||[])[1] || label(t);
 const DOF = t => isAgg(t) ? AGGS[t] : DD[t];
-const topicOpts = (withAll=true) => (withAll?['<optgroup label="Combined">'+AGGLIST.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')+'</optgroup>']:[])
+const topicOpts = (withAll=true) => (withAll?['<optgroup label="Combined">'+AGGLIST.filter(x=>AGGS[x[0]]).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')+'</optgroup>']:[])
   .concat(Object.entries(CATS).map(([k,n])=>{ const ts=TOPICS.filter(t=>catOf(t)===k); return ts.length?`<optgroup label="${esc(n)}">`+ts.map(t=>`<option value="${esc(t.term)}">${esc(t.label)}</option>`).join('')+'</optgroup>':''; }))
   .concat(TOPICS.filter(t=>!CATS[catOf(t)]).map(t=>`<option value="${esc(t.term)}">${esc(t.label)}</option>`)).join('');
 const queriesOf = term => isAgg(term) ? (listOf(term)||[]).flatMap(t=>(t.queries||[]).map(q=>[q,t.label])) : ((TOPICS.find(t=>t.term===term)||{}).queries||[]).map(q=>[q,label(term)]);
@@ -683,7 +690,7 @@ function renderOverview(){
   document.getElementById('ovLede').innerHTML = `${per==='mtd'?'Month to date':'Last completed week'}: <b>${esc(perLabel(per))}</b>. ${esc(VERTNAME)} search demand, Google Trends, UK, compared with the same weekdays last year. Use it as context for entries and player numbers: if both move the same way, the market is moving; if only entries move, look at the product or marketing.`;
   const ok=rows.filter(r=>r.sig!=='insufficient'&&r.sig!=='low').sort((x,y)=>y.st.vsLY-x.st.vsLY);
   document.getElementById('ovTiles').innerHTML=[
-    `<div class="card tile"><div class="lab">Combined Demand - ${HEADNAME} · ${per==='mtd'?'MOM':'WOW'}<i class="info" tabindex="0" data-tip="${COMB.length} headline topics (${esc(COMB.map(t=>t.label).join(', '))}) combined with equal weight (Google Trends topics, UK). Headline is week on week (month to date: MOM, the same day numbers last month, as on Monthly Analysis); YOY and 2YOY compare the same weekdays last year and two years ago.">i</i></div><div class="big ${cls(A.vsPrev)}">${sgnPlain(A.vsPrev)}</div><div class="sub">${per==='mtd'?`vs ${fmtD(REF.x(A.pa))} – ${fmtD(REF.x(A.pb))}`:'vs the week before'} · ${COMB.length} topics</div>
+    `<div class="card tile"><div class="lab">Combined Demand - ${HEADNAME} · ${per==='mtd'?'MOM':'WOW'}<i class="info" tabindex="0" data-tip="${AGG.k} of ${COMB.length} headline topics (${esc(AGG.used.map(t=>t.label).join(', '))}) combined with equal weight${AGG.dropped.length?` (left out because their daily data is too sparse, mostly zero days, which would distort an equal-weight average: ${esc(AGG.dropped.map(t=>t.label).join(', '))})`:''} (Google Trends topics, UK). Headline is week on week (month to date: MOM, the same day numbers last month, as on Monthly Analysis); YOY and 2YOY compare the same weekdays last year and two years ago.">i</i></div><div class="big ${cls(A.vsPrev)}">${sgnPlain(A.vsPrev)}</div><div class="sub">${per==='mtd'?`vs ${fmtD(REF.x(A.pa))} – ${fmtD(REF.x(A.pb))}`:'vs the week before'} · ${AGG.k} of ${COMB.length} topics</div>
       <div class="rows"><div><span>YOY</span>${chip(A.vsLY)}</div><div><span>2YOY</span>${chip(A.vsLY2)}</div></div></div>`,
     VERT==='gaming' ? oursTile(rows,per) : `<div class="card tile"><div class="lab">Fixture popularity<i class="info" tabindex="0" data-tip="Strength of all football fixtures in the same period, across every competition in the feed (Event Demand has the method and the split by competition). Helps explain whether demand moved because of the fixtures.">i</i></div><div class="big ${cls(fixY)}">${sgnPlain(fixY)}</div><div class="sub">vs same period last year · ${fixA.n} football fixtures (last year ${fixL.n})</div>
       <div class="rows"><div><span>Popularity score</span><span>${fixA.tot.toFixed(1)} <span class="muted">(LY ${fixL.tot.toFixed(1)})</span></span></div></div></div>`].join('');
@@ -719,6 +726,7 @@ function renderOverview(){
   const grp=[{label:`${HEADNAME} (Combined)`,st:A,sig:signal({...A,cur:99}),all:1}];
   for(const [k,n,l] of AGGLIST.filter(x=>x[0]!=='__all')){
     if(l.length===1){ const r=rows.find(r=>r.t===l[0].term); if(r) grp.push({...r,label:`${n.replace(/ \(Combined\)$/,'')}: ${r.label}`,cat:1}); continue; } /* one-topic category: one row */
+    if(!AGGS[k]){ grp.push({label:n+' (too sparse to combine)',st:{},sig:'insufficient',cat:1}); grp.push(...rows.filter(r=>l.some(t=>t.term===r.t)).map(r=>({...r,label:'\u00a0\u00a0\u00a0'+r.label}))); continue; } /* every topic too sparse: no combined row */
     const st=periodStats(AGGS[k],per); grp.push({label:n,st,sig:signal({...st,cur:99}),cat:1}); grp.push(...rows.filter(r=>l.some(t=>t.term===r.t)).map(r=>({...r,label:'\u00a0\u00a0\u00a0'+r.label}))); }
   const inGrp=new Set(AGGLIST.filter(x=>x[0]!=='__all').flatMap(x=>x[2].map(t=>t.term))); grp.push(...rows.filter(r=>!inGrp.has(r.t)));
   document.getElementById('ovTopics').innerHTML=head+'<tbody>'+grp.map(r=>`<tr${r.all?' class="ours"':r.cat?' class="catrow"':''}><td>${r.cat?'<b>'+esc(r.label)+'</b>':esc(r.label)}${r.sig==='low'?' <span class="muted" title="Index under 3: read with care">(low index)</span>':''}</td><td class="num">${chip(r.st.vsPrev)}</td><td class="num">${chip(r.st.vsLY)}</td><td class="num">${chip(r.st.vsLY2)}</td><td>${SIG[r.sig]}</td></tr>`).join('')+'</tbody>';
@@ -911,7 +919,7 @@ moTopic.innerHTML=topicOpts(true);
 const MONTHS = (()=>{ if(!REF) return []; const out=[]; for(let i=0;i<=REF.last;i++){ const d=new Date(REF.x(i)); if(d.getUTCDate()===1) out.push([d.getUTCFullYear(),d.getUTCMonth()]); } return out.reverse(); })();
 moMonth.innerHTML=MONTHS.map(([y,m],i)=>`<option value="${y}-${m}">${fmtM(Date.UTC(y,m,1))}${i===0&&monthStats(REF,y,m).b===REF.last&&new Date(REF.x(REF.last)+DAY).getUTCDate()!==1?' (month to date)':''}</option>`).join('');
 [moTopic,moMonth].forEach(e=>e.onchange=()=>route());
-function topicWeekly(term){ if(isAgg(term)){ const ss=(listOf(term)||[]).map(t=>groupSeries(G,'topic_'+t.id,t.term)).filter(Boolean); if(!ss.length) return null;
+function topicWeekly(term){ if(isAgg(term)){ const ss=(listOf(term)||[]).map(t=>groupSeries(G,'topic_'+t.id,t.term)).filter(s=>s&&dense(complete(s).slice(-104).map(p=>p.y))); if(!ss.length) return null;
     const base=ss.map(s=>mean(complete(s).slice(-104).map(p=>p.y))); return ss[0].map((p,k)=>({x:p.x,partial:p.partial,y:mean(ss.map((s,j)=>s[k]?s[k].y/base[j]*100:NaN))})); }
   const t=TOPICS.find(x=>x.term===term); return t? groupSeries(G,'topic_'+t.id,t.term) : null; }
 function renderMonthly(){
@@ -1166,7 +1174,7 @@ function renderReporting(){
     const catLine = FTPCATS.map(k=>{ const st=periodStats(AGGS['__cat_'+k],'week'); return `${CATS[k]||k} ${sgnPlain(st&&st.vsPrev)} WOW / ${sgnPlain(st&&st.vsLY)} YOY`; }).join(' | ');
     const ours = O.rows.filter(r=>(TOPICS.find(t=>t.term===r.t)||{}).ours);
     const txt=[`UKI Free-to-Play search demand (${VERTNAME}) - weekly flash, Wk ${w.w} ${w.y} (${fmtD(a)} to ${fmtDY(a+6*DAY)})`,'',
-      `- Combined Demand - ${HEADNAME}: ${sgnPlain(O.A.vsPrev)} WOW, ${sgnPlain(O.A.vsLY)} YOY, ${sgnPlain(O.A.vsLY2)} 2YOY (${COMB.length} FTP topics combined).`,
+      `- Combined Demand - ${HEADNAME}: ${sgnPlain(O.A.vsPrev)} WOW, ${sgnPlain(O.A.vsLY)} YOY, ${sgnPlain(O.A.vsLY2)} 2YOY (${AGG.k} of ${COMB.length} FTP topics combined).`,
       ...(catLine?[`- By category: ${catLine}.`]:[]),
       ...(ours.length?[`- Our games: ${ours.map(r=>`${r.label} ${r.sig==='insufficient'?'n/a':sgnPlain(r.st.vsPrev)+' WOW, '+sgnPlain(r.st.vsLY)+' YOY'}`).join(' | ')}.`]:[]),
       ...(O.drv?[`- What drove it: ${O.drv.html.replace(/<[^>]+>/g,'').replace(/^What drove it: /,'')}`]:[]),
