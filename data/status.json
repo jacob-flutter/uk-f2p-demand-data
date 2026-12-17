@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-17T10:02:01Z",
+  "ok_at": "2026-12-17T13:56:48Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-17T10:02:01Z"
+  "tried_at": "2026-12-17T13:56:48Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -645,7 +645,7 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-10T11:13:13Z",
   "source": "google",
-  "tried_at": "2026-12-17T10:03:34Z"
+  "tried_at": "2026-12-17T13:58:13Z"
  },
  "q_super_6_results": {
   "error": null,
@@ -1206,10 +1206,10 @@
   "tried_at": "2026-12-16T07:10:23Z"
  },
  "yoy:sports predictor": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-14T10:58:54Z",
+  "error": null,
+  "ok_at": "2026-12-17T13:58:06Z",
   "source": "google",
-  "tried_at": "2026-12-17T10:02:01Z"
+  "tried_at": "2026-12-17T13:56:48Z"
  },
  "yoy:super 6": {
   "error": null,
