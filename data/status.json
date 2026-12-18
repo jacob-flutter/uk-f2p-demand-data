@@ -375,13 +375,13 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:44:08Z",
   "source": "google",
-  "tried_at": "2026-12-18T09:52:11Z"
+  "tried_at": "2026-12-18T18:01:07Z"
  },
  "comp_lads_123": {
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2026-12-18T09:50:28Z"
+  "tried_at": "2026-12-18T17:59:29Z"
  },
  "comp_six_score_challenge": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-18T09:50:28Z",
+  "ok_at": "2026-12-18T17:59:29Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-18T09:50:28Z"
+  "tried_at": "2026-12-18T17:59:29Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -645,7 +645,7 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-10T11:13:13Z",
   "source": "google",
-  "tried_at": "2026-12-18T09:52:28Z"
+  "tried_at": "2026-12-18T18:01:27Z"
  },
  "q_super_6_results": {
   "error": null,
