@@ -375,13 +375,13 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:44:08Z",
   "source": "google",
-  "tried_at": "2026-12-20T17:38:01Z"
+  "tried_at": "2026-12-21T03:12:14Z"
  },
  "comp_lads_123": {
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2026-12-20T17:34:04Z"
+  "tried_at": "2026-12-21T03:10:23Z"
  },
  "comp_six_score_challenge": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-20T17:34:04Z",
+  "ok_at": "2026-12-21T03:10:23Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-20T17:34:04Z"
+  "tried_at": "2026-12-21T03:10:23Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -642,10 +642,10 @@
   "tried_at": "2026-12-16T13:56:47Z"
  },
  "q_super_6_jackpot": {
-  "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
-  "ok_at": "2026-12-10T11:13:13Z",
+  "error": null,
+  "ok_at": "2026-12-21T03:14:15Z",
   "source": "google",
-  "tried_at": "2026-12-20T17:42:04Z"
+  "tried_at": "2026-12-21T03:12:52Z"
  },
  "q_super_6_results": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-16T13:53:31Z",
   "source": "google",
-  "tried_at": "2026-12-20T17:38:25Z"
+  "tried_at": "2026-12-21T03:12:29Z"
  },
  "yoy:super 6 results": {
   "error": null,
