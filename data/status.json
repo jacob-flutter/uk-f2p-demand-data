@@ -15,7 +15,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-21T13:58:46Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:24:43Z"
+  "tried_at": "2026-12-22T16:49:40Z"
  },
  "cmp:mtd:/m/030q7": {
   "error": null,
@@ -189,7 +189,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-21T13:48:57Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:15:09Z"
+  "tried_at": "2026-12-22T16:49:17Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -349,297 +349,297 @@
  },
  "comp_bet365_6_horses": {
   "error": null,
-  "ok_at": "2026-12-16T13:51:31Z",
+  "ok_at": "2026-12-22T16:54:37Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:51:23Z"
+  "tried_at": "2026-12-22T16:54:30Z"
  },
  "comp_bet365_6_scores": {
   "error": null,
-  "ok_at": "2026-12-16T13:49:44Z",
+  "ok_at": "2026-12-22T16:52:21Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:49:34Z"
+  "tried_at": "2026-12-22T16:52:09Z"
  },
  "comp_betmgm_golden_goals": {
   "error": null,
-  "ok_at": "2026-12-16T13:50:06Z",
+  "ok_at": "2026-12-22T16:53:06Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:49:54Z"
+  "tried_at": "2026-12-22T16:52:54Z"
  },
  "comp_coral_super_series": {
   "error": null,
-  "ok_at": "2026-12-16T13:50:34Z",
+  "ok_at": "2026-12-22T16:53:24Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:50:20Z"
+  "tried_at": "2026-12-22T16:53:17Z"
  },
  "comp_ladbrokes_seven": {
-  "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
-  "ok_at": "2026-12-11T14:44:08Z",
+  "error": null,
+  "ok_at": "2026-12-22T16:53:46Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:44:46Z"
+  "tried_at": "2026-12-22T16:53:37Z"
  },
  "comp_lads_123": {
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:44:25Z"
+  "tried_at": "2026-12-22T16:52:35Z"
  },
  "comp_six_score_challenge": {
   "error": null,
-  "ok_at": "2026-12-16T13:51:12Z",
+  "ok_at": "2026-12-22T16:54:23Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:51:03Z"
+  "tried_at": "2026-12-22T16:54:15Z"
  },
  "comp_virgin_fives": {
-  "error": null,
+  "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-16T13:50:51Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:50:41Z"
+  "tried_at": "2026-12-22T16:53:56Z"
  },
  "comp_wh_lucky_stable": {
   "error": null,
-  "ok_at": "2026-12-16T13:51:51Z",
+  "ok_at": "2026-12-22T16:54:59Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:51:40Z"
+  "tried_at": "2026-12-22T16:54:48Z"
  },
  "cs1": {
   "error": null,
-  "ok_at": "2026-12-16T13:52:11Z",
+  "ok_at": "2026-12-22T16:55:19Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:51:59Z"
+  "tried_at": "2026-12-22T16:55:07Z"
  },
  "cs2": {
   "error": null,
-  "ok_at": "2026-12-16T13:52:36Z",
+  "ok_at": "2026-12-22T16:55:41Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:52:22Z"
+  "tried_at": "2026-12-22T16:55:27Z"
  },
  "cs3": {
   "error": null,
-  "ok_at": "2026-12-16T13:52:58Z",
+  "ok_at": "2026-12-22T16:56:00Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:52:48Z"
+  "tried_at": "2026-12-22T16:55:47Z"
  },
  "cs4": {
   "error": null,
-  "ok_at": "2026-12-16T13:53:13Z",
+  "ok_at": "2026-12-22T16:56:17Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:53:06Z"
+  "tried_at": "2026-12-22T16:56:10Z"
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-22T13:02:59Z",
+  "ok_at": "2026-12-22T16:47:39Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-22T13:02:59Z"
+  "tried_at": "2026-12-22T16:47:39Z"
  },
  "q_betting_offers": {
   "error": null,
-  "ok_at": "2026-12-16T14:07:26Z",
+  "ok_at": "2026-12-22T17:08:19Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:06:04Z"
+  "tried_at": "2026-12-22T17:08:08Z"
  },
  "q_casino_bonus": {
   "error": null,
-  "ok_at": "2026-12-16T14:09:12Z",
+  "ok_at": "2026-12-22T17:11:20Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:08:58Z"
+  "tried_at": "2026-12-22T17:11:12Z"
  },
  "q_correct_score": {
   "error": null,
-  "ok_at": "2026-12-16T13:59:23Z",
+  "ok_at": "2026-12-22T17:01:07Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:58:04Z"
+  "tried_at": "2026-12-22T17:00:53Z"
  },
  "q_daily_free_spins": {
   "error": null,
-  "ok_at": "2026-12-16T14:08:30Z",
+  "ok_at": "2026-12-22T17:10:40Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:08:17Z"
+  "tried_at": "2026-12-22T17:10:27Z"
  },
  "q_fantasy_football": {
   "error": null,
-  "ok_at": "2026-12-16T14:01:52Z",
+  "ok_at": "2026-12-22T17:02:35Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:00:36Z"
+  "tried_at": "2026-12-22T17:02:23Z"
  },
  "q_fantasy_football_tips": {
   "error": null,
-  "ok_at": "2026-12-16T14:02:11Z",
+  "ok_at": "2026-12-22T17:02:51Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:02:00Z"
+  "tried_at": "2026-12-22T17:02:44Z"
  },
  "q_football_predictions_today": {
   "error": null,
-  "ok_at": "2026-12-16T13:59:43Z",
+  "ok_at": "2026-12-22T17:01:26Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:59:33Z"
+  "tried_at": "2026-12-22T17:01:17Z"
  },
  "q_football_trivia": {
   "error": null,
-  "ok_at": "2026-12-16T14:04:15Z",
+  "ok_at": "2026-12-22T17:05:08Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:04:02Z"
+  "tried_at": "2026-12-22T17:04:59Z"
  },
  "q_fpl": {
   "error": null,
-  "ok_at": "2026-12-16T14:02:26Z",
+  "ok_at": "2026-12-22T17:03:10Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:02:17Z"
+  "tried_at": "2026-12-22T17:02:59Z"
  },
  "q_fpl_deadline": {
   "error": null,
-  "ok_at": "2026-12-16T14:03:31Z",
+  "ok_at": "2026-12-22T17:04:18Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:03:23Z"
+  "tried_at": "2026-12-22T17:04:05Z"
  },
  "q_fpl_team_news": {
   "error": null,
-  "ok_at": "2026-12-16T14:03:14Z",
+  "ok_at": "2026-12-22T17:03:52Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:02:59Z"
+  "tried_at": "2026-12-22T17:03:40Z"
  },
  "q_fpl_tips": {
   "error": null,
-  "ok_at": "2026-12-16T14:02:46Z",
+  "ok_at": "2026-12-22T17:03:28Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:02:37Z"
+  "tried_at": "2026-12-22T17:03:17Z"
  },
  "q_free_bet_no_deposit": {
   "error": null,
-  "ok_at": "2026-12-16T14:05:58Z",
+  "ok_at": "2026-12-22T17:08:00Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:05:51Z"
+  "tried_at": "2026-12-22T17:07:49Z"
  },
  "q_free_cash": {
   "error": null,
-  "ok_at": "2026-12-16T14:09:25Z",
+  "ok_at": "2026-12-22T17:11:44Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:09:18Z"
+  "tried_at": "2026-12-22T17:11:33Z"
  },
  "q_free_games": {
   "error": null,
-  "ok_at": "2026-12-16T14:05:45Z",
+  "ok_at": "2026-12-22T17:07:36Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:05:32Z"
+  "tried_at": "2026-12-22T17:07:23Z"
  },
  "q_free_slot_games": {
   "error": null,
-  "ok_at": "2026-12-16T14:10:24Z",
+  "ok_at": "2026-12-22T17:12:53Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:10:14Z"
+  "tried_at": "2026-12-22T17:12:42Z"
  },
  "q_free_spins_no_deposit": {
   "error": null,
-  "ok_at": "2026-12-16T14:08:04Z",
+  "ok_at": "2026-12-22T17:10:15Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:07:56Z"
+  "tried_at": "2026-12-22T17:10:03Z"
  },
  "q_ftp_games": {
   "error": null,
-  "ok_at": "2026-12-16T14:05:21Z",
+  "ok_at": "2026-12-22T17:07:10Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:05:10Z"
+  "tried_at": "2026-12-22T17:07:03Z"
  },
  "q_guess_the_footballer": {
   "error": null,
-  "ok_at": "2026-12-16T14:04:59Z",
+  "ok_at": "2026-12-22T17:06:55Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:04:50Z"
+  "tried_at": "2026-12-22T17:05:41Z"
  },
  "q_itv7_results": {
   "error": null,
-  "ok_at": "2026-12-16T13:55:40Z",
+  "ok_at": "2026-12-22T16:58:55Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:55:29Z"
+  "tried_at": "2026-12-22T16:58:47Z"
  },
  "q_itv7_tips": {
   "error": null,
-  "ok_at": "2026-12-16T13:55:58Z",
+  "ok_at": "2026-12-22T16:59:08Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:55:48Z"
+  "tried_at": "2026-12-22T16:59:01Z"
  },
  "q_itv_7": {
   "error": null,
-  "ok_at": "2026-12-16T13:55:16Z",
+  "ok_at": "2026-12-22T16:58:34Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:55:10Z"
+  "tried_at": "2026-12-22T16:58:27Z"
  },
  "q_itv_racing": {
   "error": null,
-  "ok_at": "2026-12-16T14:07:49Z",
+  "ok_at": "2026-12-22T17:09:56Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:07:37Z"
+  "tried_at": "2026-12-22T17:08:27Z"
  },
  "q_itv_racing_tips": {
   "error": null,
-  "ok_at": "2026-12-16T14:00:23Z",
+  "ok_at": "2026-12-22T17:02:11Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:00:15Z"
+  "tried_at": "2026-12-22T17:01:58Z"
  },
  "q_predict_and_win": {
   "error": null,
-  "ok_at": "2026-12-16T13:56:39Z",
+  "ok_at": "2026-12-22T16:59:42Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:56:29Z"
+  "tried_at": "2026-12-22T16:59:32Z"
  },
  "q_prediction_games": {
   "error": null,
-  "ok_at": "2026-12-16T13:56:23Z",
+  "ok_at": "2026-12-22T16:59:24Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:56:10Z"
+  "tried_at": "2026-12-22T16:59:14Z"
  },
  "q_premier_league_predictions": {
   "error": null,
-  "ok_at": "2026-12-16T13:57:25Z",
+  "ok_at": "2026-12-22T17:00:23Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:57:12Z"
+  "tried_at": "2026-12-22T17:00:10Z"
  },
  "q_premier_league_quiz": {
   "error": null,
-  "ok_at": "2026-12-16T14:04:40Z",
+  "ok_at": "2026-12-22T17:05:28Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:04:28Z"
+  "tried_at": "2026-12-22T17:05:16Z"
  },
  "q_racing_predictions": {
   "error": null,
-  "ok_at": "2026-12-16T14:00:02Z",
+  "ok_at": "2026-12-22T17:01:47Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:59:50Z"
+  "tried_at": "2026-12-22T17:01:37Z"
  },
  "q_score_predictions": {
   "error": null,
-  "ok_at": "2026-12-16T13:57:53Z",
+  "ok_at": "2026-12-22T17:00:43Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:57:39Z"
+  "tried_at": "2026-12-22T17:00:34Z"
  },
  "q_sky_fantasy_football": {
   "error": null,
-  "ok_at": "2026-12-16T14:03:54Z",
+  "ok_at": "2026-12-22T17:04:46Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:03:45Z"
+  "tried_at": "2026-12-22T17:04:32Z"
  },
  "q_sky_super_6": {
   "error": null,
-  "ok_at": "2026-12-16T13:55:03Z",
+  "ok_at": "2026-12-22T16:58:16Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:54:51Z"
+  "tried_at": "2026-12-22T16:58:05Z"
  },
  "q_slot_bonus": {
   "error": null,
-  "ok_at": "2026-12-16T14:08:45Z",
+  "ok_at": "2026-12-22T17:11:00Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:08:38Z"
+  "tried_at": "2026-12-22T17:10:53Z"
  },
  "q_spin_the_wheel": {
   "error": null,
-  "ok_at": "2026-12-16T14:10:02Z",
+  "ok_at": "2026-12-22T17:12:30Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:09:53Z"
+  "tried_at": "2026-12-22T17:12:17Z"
  },
  "q_sports_predictor": {
   "error": null,
-  "ok_at": "2026-12-16T13:57:02Z",
+  "ok_at": "2026-12-22T17:00:03Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:56:47Z"
+  "tried_at": "2026-12-22T16:59:52Z"
  },
  "q_super_6_jackpot": {
   "error": null,
@@ -649,21 +649,21 @@
  },
  "q_super_6_results": {
   "error": null,
-  "ok_at": "2026-12-16T13:54:21Z",
+  "ok_at": "2026-12-22T16:57:59Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:54:13Z"
+  "tried_at": "2026-12-22T16:57:50Z"
  },
  "q_super_6_this_week": {
   "error": null,
-  "ok_at": "2026-12-16T13:54:05Z",
+  "ok_at": "2026-12-22T16:57:37Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:53:57Z"
+  "tried_at": "2026-12-22T16:57:24Z"
  },
  "q_win_money": {
   "error": null,
-  "ok_at": "2026-12-16T14:09:43Z",
+  "ok_at": "2026-12-22T17:12:05Z",
   "source": "google",
-  "tried_at": "2026-12-16T14:09:32Z"
+  "tried_at": "2026-12-22T17:11:54Z"
  },
  "topic_beat_the_drop": {
   "error": null,
@@ -721,9 +721,9 @@
  },
  "topic_free_slots": {
   "error": null,
-  "ok_at": "2026-12-16T13:48:56Z",
+  "ok_at": "2026-12-22T16:51:38Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:48:49Z"
+  "tried_at": "2026-12-22T16:51:29Z"
  },
  "topic_free_spins": {
   "error": null,
@@ -775,15 +775,15 @@
  },
  "topic_prize_machine": {
   "error": null,
-  "ok_at": "2026-12-16T13:48:40Z",
+  "ok_at": "2026-12-22T16:51:20Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:48:28Z"
+  "tried_at": "2026-12-22T16:51:10Z"
  },
  "topic_prize_wheel": {
   "error": null,
-  "ok_at": "2026-12-16T13:48:02Z",
+  "ok_at": "2026-12-22T16:50:41Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:47:55Z"
+  "tried_at": "2026-12-22T16:50:33Z"
  },
  "topic_racing_predictions": {
   "error": null,
@@ -805,15 +805,15 @@
  },
  "topic_slot_machine": {
   "error": null,
-  "ok_at": "2026-12-16T13:49:21Z",
+  "ok_at": "2026-12-22T16:51:58Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:49:06Z"
+  "tried_at": "2026-12-22T16:51:46Z"
  },
  "topic_slots_bonus": {
   "error": null,
-  "ok_at": "2026-12-16T13:46:07Z",
+  "ok_at": "2026-12-22T16:50:12Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:44:42Z"
+  "tried_at": "2026-12-22T16:50:00Z"
  },
  "topic_super_6": {
   "error": null,
@@ -823,15 +823,15 @@
  },
  "topic_super_spins": {
   "error": null,
-  "ok_at": "2026-12-16T13:48:21Z",
+  "ok_at": "2026-12-22T16:51:02Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:48:09Z"
+  "tried_at": "2026-12-22T16:50:50Z"
  },
  "topic_win_cash": {
   "error": null,
-  "ok_at": "2026-12-16T13:47:41Z",
+  "ok_at": "2026-12-22T16:50:26Z",
   "source": "google",
-  "tried_at": "2026-12-16T13:46:15Z"
+  "tried_at": "2026-12-22T16:50:18Z"
  },
  "topic_world_cup": {
   "error": null,
@@ -861,7 +861,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-21T13:36:46Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:05:05Z"
+  "tried_at": "2026-12-22T16:47:39Z"
  },
  "yoy:/m/030q7": {
   "error": null,
@@ -1101,7 +1101,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-19T15:07:53Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:47:02Z"
+  "tried_at": "2026-12-22T16:56:48Z"
  },
  "yoy:last man standing football": {
   "error": null,
@@ -1125,7 +1125,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-19T15:08:15Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:47:44Z"
+  "tried_at": "2026-12-22T16:57:03Z"
  },
  "yoy:prediction games": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-16T13:53:31Z",
   "source": "google",
-  "tried_at": "2026-12-22T13:45:44Z"
+  "tried_at": "2026-12-22T16:56:27Z"
  },
  "yoy:super 6 results": {
   "error": null,
