@@ -12,10 +12,10 @@
   "tried_at": "2026-12-24T13:29:13Z"
  },
  "cmp:mtd:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-22T19:53:24Z",
+  "error": null,
+  "ok_at": "2026-12-24T19:19:36Z",
   "source": "google",
-  "tried_at": "2026-12-24T16:29:20Z"
+  "tried_at": "2026-12-24T19:19:24Z"
  },
  "cmp:mtd:/m/030q7": {
   "error": null,
@@ -189,7 +189,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-22T19:53:03Z",
   "source": "google",
-  "tried_at": "2026-12-24T16:29:01Z"
+  "tried_at": "2026-12-24T19:19:05Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -381,7 +381,7 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2026-12-24T16:29:41Z"
+  "tried_at": "2026-12-24T19:19:43Z"
  },
  "comp_six_score_challenge": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-24T16:27:18Z",
+  "ok_at": "2026-12-24T19:17:30Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-24T16:27:18Z"
+  "tried_at": "2026-12-24T19:17:30Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -858,10 +858,10 @@
   "tried_at": "2026-12-24T13:03:55Z"
  },
  "yoy:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-22T19:52:45Z",
+  "error": null,
+  "ok_at": "2026-12-24T19:18:56Z",
   "source": "google",
-  "tried_at": "2026-12-24T16:27:18Z"
+  "tried_at": "2026-12-24T19:17:30Z"
  },
  "yoy:/m/030q7": {
   "error": null,
@@ -1101,7 +1101,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-19T15:07:53Z",
   "source": "google",
-  "tried_at": "2026-12-24T16:30:15Z"
+  "tried_at": "2026-12-24T19:20:29Z"
  },
  "yoy:last man standing football": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-16T13:53:31Z",
   "source": "google",
-  "tried_at": "2026-12-24T16:30:01Z"
+  "tried_at": "2026-12-24T19:20:09Z"
  },
  "yoy:super 6 results": {
   "error": null,
