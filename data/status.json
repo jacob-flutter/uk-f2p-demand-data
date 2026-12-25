@@ -381,7 +381,7 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2026-12-25T16:40:39Z"
+  "tried_at": "2026-12-25T19:07:17Z"
  },
  "comp_six_score_challenge": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-25T16:31:19Z",
+  "ok_at": "2026-12-25T19:05:33Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-25T16:31:19Z"
+  "tried_at": "2026-12-25T19:05:33Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -858,10 +858,10 @@
   "tried_at": "2026-12-25T12:55:48Z"
  },
  "yoy:/m/02rpvv3": {
-  "error": "google: blocked (HTTP 429)",
+  "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-24T19:18:56Z",
   "source": "google",
-  "tried_at": "2026-12-25T16:31:19Z"
+  "tried_at": "2026-12-25T19:05:33Z"
  },
  "yoy:/m/030q7": {
   "error": null,
@@ -1050,10 +1050,10 @@
   "tried_at": "2026-12-25T12:54:25Z"
  },
  "yoy:ftp games": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-22T13:53:43Z",
+  "error": null,
+  "ok_at": "2026-12-25T19:08:30Z",
   "source": "google",
-  "tried_at": "2026-12-25T16:41:38Z"
+  "tried_at": "2026-12-25T19:08:17Z"
  },
  "yoy:guess the footballer": {
   "error": null,
@@ -1101,7 +1101,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-19T15:07:53Z",
   "source": "google",
-  "tried_at": "2026-12-25T16:41:22Z"
+  "tried_at": "2026-12-25T19:07:52Z"
  },
  "yoy:last man standing football": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-16T13:53:31Z",
   "source": "google",
-  "tried_at": "2026-12-25T16:41:00Z"
+  "tried_at": "2026-12-25T19:07:33Z"
  },
  "yoy:super 6 results": {
   "error": null,
