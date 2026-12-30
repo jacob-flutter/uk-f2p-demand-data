@@ -12,10 +12,10 @@
   "tried_at": "2026-12-30T13:38:56Z"
  },
  "cmp:mtd:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-28T14:56:22Z",
+  "error": null,
+  "ok_at": "2026-12-30T17:04:04Z",
   "source": "google",
-  "tried_at": "2026-12-30T13:33:50Z"
+  "tried_at": "2026-12-30T17:03:54Z"
  },
  "cmp:mtd:/m/030q7": {
   "error": null,
@@ -115,9 +115,9 @@
  },
  "cmp:mtd:last man standing football": {
   "error": null,
-  "ok_at": "2026-12-29T17:18:42Z",
+  "ok_at": "2026-12-30T17:04:25Z",
   "source": "google",
-  "tried_at": "2026-12-29T17:17:20Z"
+  "tried_at": "2026-12-30T17:04:18Z"
  },
  "cmp:mtd:no deposit bonus": {
   "error": null,
@@ -186,10 +186,10 @@
   "tried_at": "2026-12-30T13:29:21Z"
  },
  "cmp:week:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-28T10:18:28Z",
+  "error": null,
+  "ok_at": "2026-12-30T17:03:20Z",
   "source": "google",
-  "tried_at": "2026-12-30T13:24:28Z"
+  "tried_at": "2026-12-30T17:03:12Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -289,9 +289,9 @@
  },
  "cmp:week:last man standing football": {
   "error": null,
-  "ok_at": "2026-12-29T17:16:47Z",
+  "ok_at": "2026-12-30T17:03:40Z",
   "source": "google",
-  "tried_at": "2026-12-29T17:16:33Z"
+  "tried_at": "2026-12-30T17:03:30Z"
  },
  "cmp:week:no deposit bonus": {
   "error": null,
@@ -381,7 +381,7 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2026-12-30T13:43:11Z"
+  "tried_at": "2026-12-30T17:04:36Z"
  },
  "comp_six_score_challenge": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-30T13:12:26Z",
+  "ok_at": "2026-12-30T17:00:09Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-30T13:12:26Z"
+  "tried_at": "2026-12-30T17:00:09Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -858,10 +858,10 @@
   "tried_at": "2026-12-30T13:19:10Z"
  },
  "yoy:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-28T10:08:34Z",
+  "error": null,
+  "ok_at": "2026-12-30T17:02:47Z",
   "source": "google",
-  "tried_at": "2026-12-30T13:14:31Z"
+  "tried_at": "2026-12-30T17:00:09Z"
  },
  "yoy:/m/030q7": {
   "error": null,
@@ -1105,9 +1105,9 @@
  },
  "yoy:last man standing football": {
   "error": null,
-  "ok_at": "2026-12-29T17:16:01Z",
+  "ok_at": "2026-12-30T17:03:03Z",
   "source": "google",
-  "tried_at": "2026-12-29T17:15:49Z"
+  "tried_at": "2026-12-30T17:02:56Z"
  },
  "yoy:no deposit bonus": {
   "error": null,
@@ -1209,7 +1209,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-23T13:23:19Z",
   "source": "google",
-  "tried_at": "2026-12-30T13:44:34Z"
+  "tried_at": "2026-12-30T17:05:24Z"
  },
  "yoy:super 6": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-16T13:53:31Z",
   "source": "google",
-  "tried_at": "2026-12-30T13:43:34Z"
+  "tried_at": "2026-12-30T17:05:02Z"
  },
  "yoy:super 6 results": {
   "error": null,
