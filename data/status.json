@@ -381,7 +381,7 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2026-12-31T14:01:55Z"
+  "tried_at": "2026-12-31T17:18:51Z"
  },
  "comp_six_score_challenge": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2026-12-31T13:30:06Z",
+  "ok_at": "2026-12-31T17:18:51Z",
   "source": "espn scoreboard",
-  "tried_at": "2026-12-31T13:30:06Z"
+  "tried_at": "2026-12-31T17:18:51Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -1050,10 +1050,10 @@
   "tried_at": "2026-12-31T13:36:01Z"
  },
  "yoy:ftp games": {
-  "error": null,
+  "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-28T20:08:09Z",
   "source": "google",
-  "tried_at": "2026-12-28T20:08:03Z"
+  "tried_at": "2026-12-31T17:21:15Z"
  },
  "yoy:guess the footballer": {
   "error": null,
@@ -1209,7 +1209,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-23T13:23:19Z",
   "source": "google",
-  "tried_at": "2026-12-31T14:04:42Z"
+  "tried_at": "2026-12-31T17:20:53Z"
  },
  "yoy:super 6": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-16T13:53:31Z",
   "source": "google",
-  "tried_at": "2026-12-31T14:02:59Z"
+  "tried_at": "2026-12-31T17:20:31Z"
  },
  "yoy:super 6 results": {
   "error": null,
