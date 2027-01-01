@@ -12,10 +12,10 @@
   "tried_at": "2027-01-01T14:25:25Z"
  },
  "cmp:mtd:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-31T13:51:36Z",
+  "error": null,
+  "ok_at": "2027-01-01T17:32:10Z",
   "source": "google",
-  "tried_at": "2027-01-01T14:20:09Z"
+  "tried_at": "2027-01-01T17:31:59Z"
  },
  "cmp:mtd:/m/030q7": {
   "error": null,
@@ -186,10 +186,10 @@
   "tried_at": "2027-01-01T14:15:46Z"
  },
  "cmp:week:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-31T13:42:08Z",
+  "error": null,
+  "ok_at": "2027-01-01T17:31:23Z",
   "source": "google",
-  "tried_at": "2027-01-01T14:11:00Z"
+  "tried_at": "2027-01-01T17:31:15Z"
  },
  "cmp:week:/m/030q7": {
   "error": null,
@@ -288,10 +288,10 @@
   "tried_at": "2027-01-01T14:10:40Z"
  },
  "cmp:week:last man standing football": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-31T13:44:13Z",
+  "error": null,
+  "ok_at": "2027-01-01T17:31:47Z",
   "source": "google",
-  "tried_at": "2027-01-01T14:13:16Z"
+  "tried_at": "2027-01-01T17:31:36Z"
  },
  "cmp:week:no deposit bonus": {
   "error": null,
@@ -381,7 +381,7 @@
   "error": "google: ValueError: response failed sanity checks (empty / all-zero / wrong width)",
   "ok_at": "2026-12-11T14:43:51Z",
   "source": "google",
-  "tried_at": "2027-01-01T14:29:26Z"
+  "tried_at": "2027-01-01T17:32:20Z"
  },
  "comp_six_score_challenge": {
   "error": null,
@@ -427,9 +427,9 @@
  },
  "fixtures:espn": {
   "error": null,
-  "ok_at": "2027-01-01T13:59:09Z",
+  "ok_at": "2027-01-01T17:29:41Z",
   "source": "espn scoreboard",
-  "tried_at": "2027-01-01T13:59:09Z"
+  "tried_at": "2027-01-01T17:29:41Z"
  },
  "q_betting_offers": {
   "error": null,
@@ -858,10 +858,10 @@
   "tried_at": "2027-01-01T14:06:31Z"
  },
  "yoy:/m/02rpvv3": {
-  "error": "google: IndexError: list index out of range",
-  "ok_at": "2026-12-31T13:32:17Z",
+  "error": null,
+  "ok_at": "2027-01-01T17:31:03Z",
   "source": "google",
-  "tried_at": "2027-01-01T14:01:06Z"
+  "tried_at": "2027-01-01T17:29:41Z"
  },
  "yoy:/m/030q7": {
   "error": null,
@@ -1209,7 +1209,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-23T13:23:19Z",
   "source": "google",
-  "tried_at": "2027-01-01T14:30:14Z"
+  "tried_at": "2027-01-01T17:32:52Z"
  },
  "yoy:super 6": {
   "error": null,
@@ -1221,7 +1221,7 @@
   "error": "google: IndexError: list index out of range",
   "ok_at": "2026-12-16T13:53:31Z",
   "source": "google",
-  "tried_at": "2027-01-01T14:29:51Z"
+  "tried_at": "2027-01-01T17:32:35Z"
  },
  "yoy:super 6 results": {
   "error": null,
